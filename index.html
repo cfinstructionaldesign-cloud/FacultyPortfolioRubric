@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Advancement Evaluation Rubric</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #319795;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .controls-header {
+            background-color: #edf2f7;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        input[type="text"], select {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1em;
+            background-color: white;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        .btn-primary:hover { background-color: var(--primary-color); }
+
+        .btn-success {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        .btn-success:hover { background-color: #285e61; }
+
+        .btn-danger {
+            background-color: #e53e3e;
+            color: white;
+        }
+        .btn-danger:hover { background-color: #9b2c2c; }
+
+        .section-box {
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header h2 {
+            color: white;
+            margin: 0;
+            font-size: 1.2em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        td.radio-cell {
+            text-align: center;
+            vertical-align: middle;
+            background-color: #fff;
+        }
+
+        td.radio-cell:hover {
+            background-color: #ebf8ff;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+
+        .criterion-title {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .comments-section {
+            padding: 15px;
+            background-color: #f8fafc;
+            border-top: 1px solid var(--border-color);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            resize: vertical;
+            min-height: 60px;
+            font-family: inherit;
+        }
+
+        .section-footer {
+            background-color: #edf2f7;
+            padding: 10px 20px;
+            text-align: right;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: var(--primary-color);
+        }
+
+        .summary-table {
+            margin-top: 30px;
+            border: 2px solid var(--primary-color);
+        }
+
+        .summary-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .summary-table tr:last-child {
+            background-color: #edf2f7;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .status-msg {
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .controls-header, .button-group, #statusMsg, .no-print {
+                display: none !important;
+            }
+            .section-box {
+                page-break-inside: avoid;
+                margin-bottom: 20px;
+            }
+            table {
+                font-size: 11pt;
+            }
+            th, td {
+                padding: 8px;
+            }
+            input[type="text"], textarea {
+                border: none;
+                background: transparent;
+                padding: 0;
+                font-weight: bold;
+            }
+            .print-header {
+                display: block !important;
+                margin-bottom: 20px;
+                border-bottom: 2px solid #000;
+                padding-bottom: 10px;
+            }
+        }
+
+        .print-header {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="print-header">
+        <h1>Candidate Evaluation Report</h1>
+        <p><strong>Candidate Name:</strong> <span id="printCandidateName"></span></p>
+        <p><strong>Rubric Version:</strong> <span id="printRubricVersion"></span></p>
+        <p><strong>Date:</strong> <span id="printDate"></span></p>
+    </div>
+
+    <h1>Faculty Advancement Committee Review</h1>
+
+    <div class="controls-header">
+        <div class="form-group">
+            <label for="candidateSelect">Select Candidate Profile</label>
+            <select id="candidateSelect" onchange="loadCandidate()">
+                <option value="new">-- Create New Candidate --</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="candidateName">Candidate Name</label>
+            <input type="text" id="candidateName" placeholder="Enter full name" oninput="updateCandidateName()">
+        </div>
+
+        <div class="form-group">
+            <label for="rubricVersion">Rubric Rank / Version</label>
+            <select id="rubricVersion" onchange="changeRubricVersion()">
+                <option value="v1">Standard / Track 1 (1+ Example required)</option>
+                <option value="v4">Intermediate / Track 2 (2-3+ Examples required)</option>
+                <option value="v3">Advanced / Track 3 (3-4+ Examples required)</option>
+            </select>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" onclick="saveCandidate()">Save Progress</button>
+            <button class="btn-success" onclick="window.print()">Print to PDF</button>
+            <button class="btn-danger" onclick="deleteCandidate()">Delete Profile</button>
+        </div>
+        <div id="statusMsg" class="status-msg">Progress saved locally!</div>
+    </div>
+
+    <form id="rubricForm">
+        <!-- 1. VITA -->
+        <div class="section-box">
+            <div class="section-header">
+                <h2>1. Vita</h2>
+                <span>Maximum: 2.0 points</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Criterion</th>
+                        <th style="width: 20%;">Full Marks (2.0)</th>
+                        <th style="width: 20%;">Partial Marks (1.5)</th>
+                        <th style="width: 20%;">Minimal Credit (1.0)</th>
+                        <th style="width: 10%;">No Marks (0.0)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="criterion-title">Vita Format & Growth</span></td>
+                        <td class="radio-cell" onclick="selectRadio('vita', 2.0)"><input type="radio" name="vita" value="2.0" onchange="calculateScores()"><br><small>Complete, current, professionally formatted; strong organization reflecting sustained growth.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('vita', 1.5)"><input type="radio" name="vita" value="1.5" onchange="calculateScores()"><br><small>Includes required info and understandable. Growth present but not thorough.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('vita', 1.0)"><input type="radio" name="vita" value="1.0" onchange="calculateScores()"><br><small>Information present but lacks clarity, detail, or organization.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('vita', 0.0)"><input type="radio" name="vita" value="0.0" onchange="calculateScores()"><br><small>Missing, incomplete, outdated, or disorganized.</small></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="comments-section">
+                <label>Comments:</label>
+                <textarea name="vita_comments" placeholder="Enter committee observations..."></textarea>
+            </div>
+            <div class="section-footer">Total Points: <span id="score-1">0.00</span> / 2.0</div>
+        </div>
+
+        <!-- 2. TEACHING EFFECTIVENESS -->
+        <div class="section-box">
+            <div class="section-header">
+                <h2>2. Teaching Effectiveness</h2>
+                <span>Maximum: 2.0 points</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Criterion</th>
+                        <th style="width: 25%;">Full Marks</th>
+                        <th style="width: 25%;">Partial / Minimal Credit</th>
+                        <th style="width: 15%;">No Marks (0.0)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="criterion-title">a. Guiding Principles</span>Max: 0.10 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('teach_a', 0.10)"><input type="radio" name="teach_a" value="0.10" onchange="calculateScores()"><br><small><strong>(0.10)</strong> Clear explanation of instructional approaches and strategies.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('teach_a', 0.07)"><input type="radio" name="teach_a" value="0.07" onchange="calculateScores()"><br><small><strong>(0.07)</strong> Limited specificity.<br><strong>(0.03)</strong> <input type="radio" name="teach_a" value="0.03" onchange="calculateScores()"> Superficial mention.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('teach_a', 0.00)"><input type="radio" name="teach_a" value="0.00" onchange="calculateScores()"><br><small>Not addressed.</small></td>
+                    </tr>
+                    <tr>
+                        <td><span class="criterion-title">b. Personal Teaching Goals</span>Max: 0.10 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('teach_b', 0.10)"><input type="radio" name="teach_b" value="0.10" onchange="calculateScores()"><br><small><strong>(0.10)</strong> Specific, measurable, forward-looking goals aligned with strategy.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('teach_b', 0.07)"><input type="radio" name="teach_b" value="0.07" onchange="calculateScores()"><br><small><strong>(0.07)</strong> Lacks clear alignment.<br><strong>(0.03)</strong> <input type="radio" name="teach_b" value="0.03" onchange="calculateScores()"> Vague or general goals.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('teach_b', 0.00)"><input type="radio" name="teach_b" value="0.00" onchange="calculateScores()"><br><small>Missing or not future-focused.</small></td>
+                    </tr>
+                    <tr>
+                        <td><span class="criterion-title">c. Teaching Responsibilities</span>Max: 0.40 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('teach_c', 0.40)"><input type="radio" name="teach_c" value="0.40" onchange="calculateScores()"><br><small><strong>(0.40)</strong> Thorough description of instructional responsibilities and load.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('teach_c', 0.30)"><input type="radio" name="teach_c" value="0.30" onchange="calculateScores()"><br><small><strong>(0.30)</strong> Missing key detail.<br><strong>(0.15)</strong> <input type="radio" name="teach_c" value="0.15" onchange="calculateScores()"> Incomplete description.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('teach_c', 0.00)"><input type="radio" name="teach_c" value="0.00" onchange="calculateScores()"><br><small>Missing or inadequately described.</small></td>
+                    </tr>
+                    <tr>
+                        <td><span class="criterion-title">d. Evidence of Teaching Effectiveness</span>Max: 0.50 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('teach_d', 0.50)"><input type="radio" name="teach_d" value="0.50" onchange="calculateScores()"><br><small id="text_teach_d_full"><strong>(0.50)</strong> At least 1 well-developed, documented, supportive example.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('teach_d', 0.35)"><input type="radio" name="teach_d" id="radio_teach_d_part" value="0.35" onchange="calculateScores()"><br><small id="text_teach_d_part"><strong>(0.35)</strong> At least 2 well-developed examples.<br><strong>(0.20)</strong> <input type="radio" name="teach_d" value="0.20" onchange="calculateScores()"> Limited or general evidence.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('teach_d', 0.00)"><input type="radio" name="teach_d" value="0.00" onchange="calculateScores()"><br><small>No evidence provided.</small></td>
+                    </tr>
+                    <tr>
+                        <td><span class="criterion-title">e. Evidence of Learning Effectiveness</span>Max: 0.50 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('teach_e', 0.50)"><input type="radio" name="teach_e" value="0.50" onchange="calculateScores()"><br><small id="text_teach_e_full"><strong>(0.50)</strong> At least 1 supported, documented example of student learning success.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('teach_e', 0.35)"><input type="radio" name="teach_e" id="radio_teach_e_part" value="0.35" onchange="calculateScores()"><br><small id="text_teach_e_part"><strong>(0.35)</strong> Two documented examples.<br><strong>(0.20)</strong> <input type="radio" name="teach_e" value="0.20" onchange="calculateScores()"> Minimal evidence or only 1 example.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('teach_e', 0.00)"><input type="radio" name="teach_e" value="0.00" onchange="calculateScores()"><br><small>No evidence provided.</small></td>
+                    </tr>
+                    <tr>
+                        <td><span class="criterion-title">f. Student/Peer Evaluations</span>Max: 0.40 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('teach_f', 0.40)"><input type="radio" name="teach_f" value="0.40" onchange="calculateScores()"><br><small id="text_teach_f_full"><strong>(0.40)</strong> At least 1 example demonstrating intentional improvement from feedback.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('teach_f', 0.30)"><input type="radio" name="teach_f" id="radio_teach_f_part" value="0.30" onchange="calculateScores()"><br><small id="text_teach_f_part"><strong>(0.30)</strong> At least 2 examples.<br><strong>(0.20)</strong> <input type="radio" name="teach_f" value="0.20" onchange="calculateScores()"> Mentions feedback without showing response.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('teach_f', 0.00)"><input type="radio" name="teach_f" value="0.00" onchange="calculateScores()"><br><small>Missing or not used meaningfully.</small></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="comments-section">
+                <label>Comments:</label>
+                <textarea name="teach_comments" placeholder="Enter committee observations..."></textarea>
+            </div>
+            <div class="section-footer">Total Points: <span id="score-2">0.00</span> / 2.0</div>
+        </div>
+
+        <!-- 3. PROFESSIONAL DEVELOPMENT -->
+        <div class="section-box">
+            <div class="section-header">
+                <h2>3. Professional Development</h2>
+                <span>Maximum: 2.0 points</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Criterion</th>
+                        <th style="width: 25%;">Full Marks (0.50)</th>
+                        <th style="width: 25%;">Partial / Minimal Credit</th>
+                        <th style="width: 15%;">No Marks (0.0)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="criterion-title">a. Field of Study</span>Max: 0.50 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('dev_a', 0.50)"><input type="radio" name="dev_a" value="0.50" onchange="calculateScores()"><br><small>Intentional engagement demonstrating growth and current expertise.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('dev_a', 0.35)"><input type="radio" name="dev_a" value="0.35" onchange="calculateScores()"><br><small><strong>(0.35)</strong> Episodic/limited depth.<br><strong>(0.25)</strong> <input type="radio" name="dev_a" value="0.25" onchange="calculateScores()"> Minimal engagement.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('dev_a', 0.00)"><input type="radio" name="dev_a" value="0.00" onchange="calculateScores()"><br><small>No engagement provided.</small></td>
+                    </tr>
+                    <tr>
+                        <td><span class="criterion-title">b. Teaching Strategies & Tech</span>Max: 0.50 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('dev_b', 0.50)"><input type="radio" name="dev_b" value="0.50" onchange="calculateScores()"><br><small>Thoroughly describes strategy development and instructional technology use.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('dev_b', 0.35)"><input type="radio" name="dev_b" value="0.35" onchange="calculateScores()"><br><small><strong>(0.35)</strong> Attempted/limited tech.<br><strong>(0.20)</strong> <input type="radio" name="dev_b" value="0.20" onchange="calculateScores()"> Minimal engagement.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('dev_b', 0.00)"><input type="radio" name="dev_b" value="0.00" onchange="calculateScores()"><br><small>No evidence provided.</small></td>
+                    </tr>
+                    <tr>
+                        <td><span class="criterion-title">c. Professional Organizations</span>Max: 0.50 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('dev_c', 0.50)"><input type="radio" name="dev_c" value="0.50" onchange="calculateScores()"><br><small>Demonstrates active participation in relevant professional organizations.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('dev_c', 0.35)"><input type="radio" name="dev_c" value="0.35" onchange="calculateScores()"><br><small><strong>(0.35)</strong> Limited frequency/impact.<br><strong>(0.20)</strong> <input type="radio" name="dev_c" value="0.20" onchange="calculateScores()"> Minimal participation.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('dev_c', 0.00)"><input type="radio" name="dev_c" value="0.00" onchange="calculateScores()"><br><small>No participation provided.</small></td>
+                    </tr>
+                    <tr>
+                        <td><span class="criterion-title">d. Application to Teaching</span>Max: 0.50 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('dev_d', 0.50)"><input type="radio" name="dev_d" value="0.50" onchange="calculateScores()"><br><small id="text_dev_d_full">At least 1 documented example showing how PD led to student instructional improvement.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('dev_d', 0.35)"><input type="radio" name="dev_d" id="radio_dev_d_part" value="0.35" onchange="calculateScores()"><br><small id="text_dev_d_part"><strong>(0.35)</strong> At least 2 examples.<br><strong>(0.20)</strong> <input type="radio" name="dev_d" value="0.20" onchange="calculateScores()"> Minimal/indirect evidence.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('dev_d', 0.00)"><input type="radio" name="dev_d" value="0.00" onchange="calculateScores()"><br><small>No evidence of application.</small></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="comments-section">
+                <label>Comments:</label>
+                <textarea name="dev_comments" placeholder="Enter committee observations..."></textarea>
+            </div>
+            <div class="section-footer">Total Points: <span id="score-3">0.00</span> / 2.0</div>
+        </div>
+
+        <!-- 4. SERVICE -->
+        <div class="section-box">
+            <div class="section-header">
+                <h2>4. Service (Two Categories, 1.0 Each)</h2>
+                <span>Maximum: 2.0 points</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Criterion</th>
+                        <th style="width: 25%;">Full Marks (1.0)</th>
+                        <th style="width: 25%;">Partial / Minimal Credit</th>
+                        <th style="width: 15%;">No Marks (0.0)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="criterion-title">Service Category 1</span>Max: 1.0 pt</td>
+                        <td class="radio-cell" onclick="selectRadio('srv_1', 1.0)"><input type="radio" name="srv_1" value="1.0" onchange="calculateScores()"><br><small id="text_srv_1_full">Meaningful service with clear impact/leadership. At least 1 piece of supporting evidence.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('srv_1', 0.75)"><input type="radio" name="srv_1" id="radio_srv_1_part" value="0.75" onchange="calculateScores()"><br><small id="text_srv_1_part"><strong>(0.75)</strong> Two documented pieces.<br><strong>(0.40)</strong> <input type="radio" name="srv_1" value="0.40" onchange="calculateScores()"> Limited participation/minimal impact.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('srv_1', 0.00)"><input type="radio" name="srv_1" value="0.00" onchange="calculateScores()"><br><small>No meaningful service provided.</small></td>
+                    </tr>
+                    <tr>
+                        <td><span class="criterion-title">Service Category 2</span>Max: 1.0 pt</td>
+                        <td class="radio-cell" onclick="selectRadio('srv_2', 1.0)"><input type="radio" name="srv_2" value="1.0" onchange="calculateScores()"><br><small id="text_srv_2_full">Meaningful service with clear impact/leadership. At least 1 piece of supporting evidence.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('srv_2', 0.75)"><input type="radio" name="srv_2" id="radio_srv_2_part" value="0.75" onchange="calculateScores()"><br><small id="text_srv_2_part"><strong>(0.75)</strong> One documented piece.<br><strong>(0.40)</strong> <input type="radio" name="srv_2" value="0.40" onchange="calculateScores()"> Limited participation/minimal impact.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('srv_2', 0.00)"><input type="radio" name="srv_2" value="0.00" onchange="calculateScores()"><br><small>No meaningful service provided.</small></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="comments-section">
+                <label>Comments:</label>
+                <textarea name="srv_comments" placeholder="Enter committee observations..."></textarea>
+            </div>
+            <div class="section-footer">Total Points: <span id="score-4">0.00</span> / 2.0</div>
+        </div>
+
+        <!-- 5. APPLICATION LETTER -->
+        <div class="section-box">
+            <div class="section-header">
+                <h2>5. Application Letter</h2>
+                <span>Maximum: 1.0 points</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Criterion</th>
+                        <th style="width: 25%;">Full Marks (0.50)</th>
+                        <th style="width: 25%;">Partial / Minimal Credit</th>
+                        <th style="width: 15%;">No Marks (0.0)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="criterion-title">a. Readiness to Advance</span>Max: 0.50 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('app_a', 0.50)"><input type="radio" name="app_a" value="0.50" onchange="calculateScores()"><br><small>Demonstrates readiness aligned with rank expectations and achievements.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('app_a', 0.30)"><input type="radio" name="app_a" value="0.30" onchange="calculateScores()"><br><small><strong>(0.30)</strong> Alignment unclear.<br><strong>(0.20)</strong> <input type="radio" name="app_a" value="0.20" onchange="calculateScores()"> General statement with limited detail.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('app_a', 0.00)"><input type="radio" name="app_a" value="0.00" onchange="calculateScores()"><br><small>Does not demonstrate readiness.</small></td>
+                    </tr>
+                    <tr>
+                        <td><span class="criterion-title">b. Classroom Observations</span>Max: 0.50 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('app_b', 0.50)"><input type="radio" name="app_b" value="0.50" onchange="calculateScores()"><br><small>Includes two recent supervisor observations.</small></td>
+                        <td></td>
+                        <td class="radio-cell" onclick="selectRadio('app_b', 0.00)"><input type="radio" name="app_b" value="0.00" onchange="calculateScores()"><br><small>Does not include two recent observations.</small></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="comments-section">
+                <label>Comments:</label>
+                <textarea name="app_comments" placeholder="Enter committee observations..."></textarea>
+            </div>
+            <div class="section-footer">Total Points: <span id="score-5">0.00</span> / 1.0</div>
+        </div>
+
+        <!-- 6. OVERALL PROFESSIONALISM -->
+        <div class="section-box">
+            <div class="section-header">
+                <h2>6. Overall Professionalism</h2>
+                <span>Maximum: 1.0 points</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Criterion</th>
+                        <th style="width: 25%;">Full Marks (0.25)</th>
+                        <th style="width: 25%;">Partial / Minimal Credit</th>
+                        <th style="width: 15%;">No Marks (0.0)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="criterion-title">a. Presentation</span>Max: 0.25 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('prof_a', 0.25)"><input type="radio" name="prof_a" value="0.25" onchange="calculateScores()"><br><small>Visually polished and professional. Consistent formatting throughout.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('prof_a', 0.125)"><input type="radio" name="prof_a" value="0.125" onchange="calculateScores()"><br><small><strong>(0.125)</strong> Neat, minor issues.<br><strong>(0.10)</strong> <input type="radio" name="prof_a" value="0.10" onchange="calculateScores()"> Inconsistent formatting/layout.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('prof_a', 0.00)"><input type="radio" name="prof_a" value="0.00" onchange="calculateScores()"><br><small>Lacks professional presentation.</small></td>
+                    </tr>
+                    <tr>
+                        <td><span class="criterion-title">b. Sentence Structure</span>Max: 0.25 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('prof_b', 0.25)"><input type="radio" name="prof_b" value="0.25" onchange="calculateScores()"><br><small>Sentences clear, varied, well-constructed. Ideas flow concisely.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('prof_b', 0.125)"><input type="radio" name="prof_b" value="0.125" onchange="calculateScores()"><br><small><strong>(0.125)</strong> Minor awkward phrasing.<br><strong>(0.10)</strong> <input type="radio" name="prof_b" value="0.10" onchange="calculateScores()"> Repetitive or occasionally unclear.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('prof_b', 0.00)"><input type="radio" name="prof_b" value="0.00" onchange="calculateScores()"><br><small>Frequently unclear or incorrect.</small></td>
+                    </tr>
+                    <tr>
+                        <td><span class="criterion-title">c. Paragraph Organization</span>Max: 0.25 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('prof_c', 0.25)"><input type="radio" name="prof_c" value="0.25" onchange="calculateScores()"><br><small>Well organized, clear topic sentences and logical progression.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('prof_c', 0.125)"><input type="radio" name="prof_c" value="0.125" onchange="calculateScores()"><br><small><strong>(0.125)</strong> Weak transitions occasionally.<br><strong>(0.10)</strong> <input type="radio" name="prof_c" value="0.10" onchange="calculateScores()"> Inconsistent/loosely connected.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('prof_c', 0.00)"><input type="radio" name="prof_c" value="0.00" onchange="calculateScores()"><br><small>Poorly organized or unfocused.</small></td>
+                    </tr>
+                    <tr>
+                        <td><span class="criterion-title">d. Grammar & Punctuation</span>Max: 0.25 pts</td>
+                        <td class="radio-cell" onclick="selectRadio('prof_d', 0.25)"><input type="radio" name="prof_d" value="0.25" onchange="calculateScores()"><br><small>Consistently correct. Rare errors do not distract.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('prof_d', 0.125)"><input type="radio" name="prof_d" value="0.125" onchange="calculateScores()"><br><small><strong>(0.125)</strong> Minor errors present.<br><strong>(0.10)</strong> <input type="radio" name="prof_d" value="0.10" onchange="calculateScores()"> Noticeable errors throughout.</small></td>
+                        <td class="radio-cell" onclick="selectRadio('prof_d', 0.00)"><input type="radio" name="prof_d" value="0.00" onchange="calculateScores()"><br><small>Frequent errors significantly hinder readability.</small></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="comments-section">
+                <label>Comments:</label>
+                <textarea name="prof_comments" placeholder="Enter committee observations..."></textarea>
+            </div>
+            <div class="section-footer">Total Points: <span id="score-6">0.00</span> / 1.0</div>
+        </div>
+
+        <!-- SUMMARY TABLE -->
+        <h2>Final Evaluation Summary</h2>
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>Section</th>
+                    <th>Point Range</th>
+                    <th>Raw Score</th>
+                    <th>Weight</th>
+                    <th>Weighted Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1. Vita</td>
+                    <td>0.0 - 2.0</td>
+                    <td id="sum-score-1">0.00</td>
+                    <td>0.025 (2.5%)</td>
+                    <td id="sum-weight-1">0.00%</td>
+                </tr>
+                <tr>
+                    <td>2. Teaching Effectiveness</td>
+                    <td>0.0 - 2.0</td>
+                    <td id="sum-score-2">0.00</td>
+                    <td>0.400 (40.0%)</td>
+                    <td id="sum-weight-2">0.00%</td>
+                </tr>
+                <tr>
+                    <td>3. Professional Development</td>
+                    <td>0.0 - 2.0</td>
+                    <td id="sum-score-3">0.00</td>
+                    <td>0.250 (25.0%)</td>
+                    <td id="sum-weight-3">0.00%</td>
+                </tr>
+                <tr>
+                    <td>4. Service</td>
+                    <td>0.0 - 2.0</td>
+                    <td id="sum-score-4">0.00</td>
+                    <td>0.250 (25.0%)</td>
+                    <td id="sum-weight-4">0.00%</td>
+                </tr>
+                <tr>
+                    <td>5. Application Letter</td>
+                    <td>0.0 - 1.0</td>
+                    <td id="sum-score-5">0.00</td>
+                    <td>0.025 (2.5%)</td>
+                    <td id="sum-weight-5">0.00%</td>
+                </tr>
+                <tr>
+                    <td>6. Overall Professionalism</td>
+                    <td>0.0 - 1.0</td>
+                    <td id="sum-score-6">0.00</td>
+                    <td>0.050 (5.0%)</td>
+                    <td id="sum-weight-6">0.00%</td>
+                </tr>
+                <tr>
+                    <td colspan="4">Final Weighted Score</td>
+                    <td id="final-percentage">0.00%</td>
+                </tr>
+            </tbody>
+        </table>
+    </form>
+</div>
+
+<script>
+    const sectionConfigs = [
+        { id: 1, max: 2.0, weight: 0.025, fields: ['vita'] },
+        { id: 2, max: 2.0, weight: 0.400, fields: ['teach_a', 'teach_b', 'teach_c', 'teach_d', 'teach_e', 'teach_f'] },
+        { id: 3, max: 2.0, weight: 0.250, fields: ['dev_a', 'dev_b', 'dev_c', 'dev_d'] },
+        { id: 4, max: 2.0, weight: 0.250, fields: ['srv_1', 'srv_2'] },
+        { id: 5, max: 1.0, weight: 0.025, fields: ['app_a', 'app_b'] },
+        { id: 6, max: 1.0, weight: 0.050, fields: ['prof_a', 'prof_b', 'prof_c', 'prof_d'] }
+    ];
+
+    // Helper to allow cell click selecting the radio button
+    function selectRadio(name, value) {
+        const radios = document.getElementsByName(name);
+        for(let r of radios) {
+            if(parseFloat(r.value) === value) {
+                r.checked = true;
+                break;
+            }
+        }
+        calculateScores();
+    }
+
+    // Dynamic Rubric Version Switcher
+    function changeRubricVersion() {
+        const ver = document.getElementById('rubricVersion').value;
+        const printVer = document.getElementById('printRubricVersion');
+        
+        if (ver === 'v1') {
+            printVer.innerText = "Standard / Track 1 (1+ Example)";
+            document.getElementById('text_teach_d_full').innerHTML = "<strong>(0.50)</strong> At least 1 well-developed, documented, supportive example.";
+            document.getElementById('radio_teach_d_part').style.display = "none";
+            document.getElementById('text_teach_d_part').innerHTML = "<strong>(0.20)</strong> <input type='radio' name='teach_d' value='0.20' onchange='calculateScores()'> Limited or general evidence.";
+            
+            document.getElementById('text_teach_e_full').innerHTML = "<strong>(0.50)</strong> At least 1 supported, documented example of student learning success.";
+            document.getElementById('radio_teach_e_part').style.display = "none";
+            document.getElementById('text_teach_e_part').innerHTML = "<strong>(0.20)</strong> <input type='radio' name='teach_e' value='0.20' onchange='calculateScores()'> Minimal evidence or only 1 example.";
+            
+            document.getElementById('text_teach_f_full').innerHTML = "<strong>(0.40)</strong> At least 1 example demonstrating intentional improvement from feedback.";
+            document.getElementById('radio_teach_f_part').style.display = "none";
+            document.getElementById('text_teach_f_part').innerHTML = "<strong>(0.20)</strong> <input type='radio' name='teach_f' value='0.20' onchange='calculateScores()'> Mentions feedback without showing response.";
+
+            document.getElementById('text_dev_d_full').innerHTML = "At least 1 documented example showing how PD led to student instructional improvement.";
+            document.getElementById('radio_dev_d_part').style.display = "none";
+            document.getElementById('text_dev_d_part').innerHTML = "<strong>(0.20)</strong> <input type='radio' name='dev_d' value='0.20' onchange='calculateScores()'> Minimal/indirect evidence.";
+
+            document.getElementById('text_srv_1_full').innerHTML = "Meaningful service with clear impact/leadership. At least 1 piece of supporting evidence.";
+            document.getElementById('radio_srv_1_part').style.display = "none";
+            document.getElementById('text_srv_1_part').innerHTML = "<strong>(0.40)</strong> <input type='radio' name='srv_1' value='0.40' onchange='calculateScores()'> Limited participation/minimal impact.";
+
+            document.getElementById('text_srv_2_full').innerHTML = "Meaningful service with clear impact/leadership. At least 1 piece of supporting evidence.";
+            document.getElementById('radio_srv_2_part').style.display = "none";
+            document.getElementById('text_srv_2_part').innerHTML = "<strong>(0.40)</strong> <input type='radio' name='srv_2' value='0.40' onchange='calculateScores()'> Limited participation/minimal impact.";
+
+        } else if (ver === 'v4') {
+            printVer.innerText = "Intermediate / Track 2 (3 Examples)";
+            document.getElementById('text_teach_d_full').innerHTML = "<strong>(0.50)</strong> At least 3 well-developed, documented, supportive examples.";
+            document.getElementById('radio_teach_d_part').style.display = "inline";
+            document.getElementById('text_teach_d_part').innerHTML = "<strong>(0.35)</strong> At least 2 well-developed examples.<br><strong>(0.20)</strong> <input type='radio' name='teach_d' value='0.20' onchange='calculateScores()'> Limited or general evidence.";
+            
+            document.getElementById('text_teach_e_full').innerHTML = "<strong>(0.50)</strong> At least 3 supported, documented examples of student learning success.";
+            document.getElementById('radio_teach_e_part').style.display = "inline";
+            document.getElementById('text_teach_e_part').innerHTML = "<strong>(0.35)</strong> Two documented examples.<br><strong>(0.20)</strong> <input type='radio' name='teach_e' value='0.20' onchange='calculateScores()'> Minimal evidence or only 1 example.";
+            
+            document.getElementById('text_teach_f_full').innerHTML = "<strong>(0.40)</strong> At least 3 examples demonstrating intentional improvement from feedback.";
+            document.getElementById('radio_teach_f_part').style.display = "inline";
+            document.getElementById('text_teach_f_part').innerHTML = "<strong>(0.30)</strong> At least 2 examples.<br><strong>(0.20)</strong> <input type='radio' name='teach_f' value='0.20' onchange='calculateScores()'> Mentions feedback without showing response.";
+
+            document.getElementById('text_dev_d_full').innerHTML = "At least 3 documented examples showing how PD led to student instructional improvement.";
+            document.getElementById('radio_dev_d_part').style.display = "inline";
+            document.getElementById('text_dev_d_part').innerHTML = "<strong>(0.35)</strong> At least 2 examples.<br><strong>(0.20)</strong> <input type='radio' name='dev_d' value='0.20' onchange='calculateScores()'> Minimal/indirect evidence.";
+
+            document.getElementById('text_srv_1_full').innerHTML = "Meaningful service with clear impact/leadership. At least 3 pieces of supporting evidence.";
+            document.getElementById('radio_srv_1_part').style.display = "inline";
+            document.getElementById('text_srv_1_part').innerHTML = "<strong>(0.75)</strong> Two documented pieces.<br><strong>(0.40)</strong> <input type='radio' name='srv_1' value='0.40' onchange='calculateScores()'> Limited participation/minimal impact.";
+
+            document.getElementById('text_srv_2_full').innerHTML = "Meaningful service with clear impact/leadership. At least 2 pieces of supporting evidence.";
+            document.getElementById('radio_srv_2_part').style.display = "inline";
+            document.getElementById('text_srv_2_part').innerHTML = "<strong>(0.75)</strong> One documented piece.<br><strong>(0.40)</strong> <input type='radio' name='srv_2' value='0.40' onchange='calculateScores()'> Limited participation/minimal impact.";
+
+        } else if (ver === 'v3') {
+            printVer.innerText = "Advanced / Track 3 (4 Examples)";
+            document.getElementById('text_teach_d_full').innerHTML = "<strong>(0.50)</strong> At least 4 well-developed, documented, supportive examples.";
+            document.getElementById('radio_teach_d_part').style.display = "inline";
+            document.getElementById('text_teach_d_part').innerHTML = "<strong>(0.35)</strong> At least 3 well-developed examples.<br><strong>(0.20)</strong> <input type='radio' name='teach_d' value='0.20' onchange='calculateScores()'> Limited or general evidence.";
+            
+            document.getElementById('text_teach_e_full').innerHTML = "<strong>(0.50)</strong> At least 4 supported, documented examples of student learning success.";
+            document.getElementById('radio_teach_e_part').style.display = "inline";
+            document.getElementById('text_teach_e_part').innerHTML = "<strong>(0.35)</strong> Three documented examples.<br><strong>(0.20)</strong> <input type='radio' name='teach_e' value='0.20' onchange='calculateScores()'> Minimal evidence or only 2 or fewer examples.";
+            
+            document.getElementById('text_teach_f_full').innerHTML = "<strong>(0.40)</strong> At least 4 examples demonstrating intentional improvement from feedback.";
+            document.getElementById('radio_teach_f_part').style.display = "inline";
+            document.getElementById('text_teach_f_part').innerHTML = "<strong>(0.30)</strong> At least 3 examples.<br><strong>(0.20)</strong> <input type='radio' name='teach_f' value='0.20' onchange='calculateScores()'> Mentions feedback without showing response.";
+
+            document.getElementById('text_dev_d_full').innerHTML = "At least 4 documented examples showing how PD led to student instructional improvement.";
+            document.getElementById('radio_dev_d_part').style.display = "inline";
+            document.getElementById('text_dev_d_part').innerHTML = "<strong>(0.35)</strong> At least 3 examples.<br><strong>(0.20)</strong> <input type='radio' name='dev_d' value='0.20' onchange='calculateScores()'> Minimal/indirect evidence.";
+
+            document.getElementById('text_srv_1_full').innerHTML = "Meaningful service with clear impact/leadership. At least 4 pieces of supporting evidence.";
+            document.getElementById('radio_srv_1_part').style.display = "inline";
+            document.getElementById('text_srv_1_part').innerHTML = "<strong>(0.75)</strong> Three documented pieces.<br><strong>(0.40)</strong> <input type='radio' name='srv_1' value='0.40' onchange='calculateScores()'> Limited participation/minimal impact.";
+
+            document.getElementById('text_srv_2_full').innerHTML = "Meaningful service with clear impact/leadership. At least 4 pieces of supporting evidence.";
+            document.getElementById('radio_srv_2_part').style.display = "inline";
+            document.getElementById('text_srv_2_part').innerHTML = "<strong>(0.75)</strong> Three documented pieces.<br><strong>(0.40)</strong> <input type='radio' name='srv_2' value='0.40' onchange='calculateScores()'> Limited participation/minimal impact.";
+        }
+    }
+
+    // Auto-calculate logic
+    function calculateScores() {
+        let totalWeightedPercentage = 0;
+
+        sectionConfigs.forEach(sec => {
+            let sectionSum = 0;
+            sec.fields.forEach(field => {
+                const selected = document.querySelector(`input[name="${field}"]:checked`);
+                if (selected) {
+                    sectionSum += parseFloat(selected.value);
+                }
+            });
+
+            // Prevent floating point anomalies
+            sectionSum = Math.min(sec.max, Math.round(sectionSum * 1000) / 1000);
+            
+            // Calculate weighted contribution: (Score / Max) * Weight * 100
+            const weightedScore = (sectionSum / sec.max) * (sec.weight * 100);
+            totalWeightedPercentage += weightedScore;
+
+            // Update UI elements
+            document.getElementById(`score-${sec.id}`).innerText = sectionSum.toFixed(2);
+            document.getElementById(`sum-score-${sec.id}`).innerText = sectionSum.toFixed(2);
+            document.getElementById(`sum-weight-${sec.id}`).innerText = weightedScore.toFixed(2) + '%';
+        });
+
+        document.getElementById('final-percentage').innerText = totalWeightedPercentage.toFixed(2) + '%';
+        document.getElementById('printDate').innerText = new Date().toLocaleDateString();
+    }
+
+    function updateCandidateName() {
+        const name = document.getElementById('candidateName').value;
+        document.getElementById('printCandidateName').innerText = name || "Not Specified";
+    }
+
+    // LocalStorage Management for Multiple Candidates
+    function getSavedCandidates() {
+        const data = localStorage.getItem('advancement_candidates');
+        return data ? JSON.parse(data) : {};
+    }
+
+    function populateDropdown() {
+        const select = document.getElementById('candidateSelect');
+        const currentVal = select.value;
+        select.innerHTML = '<option value="new">-- Create New Candidate --</option>';
+        
+        const candidates = getSavedCandidates();
+        Object.keys(candidates).forEach(name => {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.innerText = name;
+            select.appendChild(opt);
+        });
+
+        if (candidates[currentVal]) {
+            select.value = currentVal;
+        }
+    }
+
+    function saveCandidate() {
+        const name = document.getElementById('candidateName').value.trim();
+        if (!name) {
+            alert('Please enter a Candidate Name before saving.');
+            return;
+        }
+
+        const candidateData = {
+            name: name,
+            version: document.getElementById('rubricVersion').value,
+            scores: {},
+            comments: {}
+        };
+
+        // Save radio values
+        const inputs = document.querySelectorAll('input[type="radio"]:checked');
+        inputs.forEach(input => {
+            candidateData.scores[input.name] = input.value;
+        });
+
+        // Save comments
+        const textareas = document.querySelectorAll('textarea');
+        textareas.forEach(ta => {
+            candidateData.comments[ta.name] = ta.value;
+        });
+
+        const candidates = getSavedCandidates();
+        candidates[name] = candidateData;
+        localStorage.setItem('advancement_candidates', JSON.stringify(candidates));
+
+        populateDropdown();
+        document.getElementById('candidateSelect').value = name;
+
+        // Show status feedback
+        const status = document.getElementById('statusMsg');
+        status.style.display = 'inline-block';
+        setTimeout(() => { status.style.display = 'none'; }, 3000);
+    }
+
+    function loadCandidate() {
+        const select = document.getElementById('candidateSelect');
+        const name = select.value;
+
+        // Reset form if New is selected
+        if (name === 'new') {
+            document.getElementById('rubricForm').reset();
+            document.getElementById('candidateName').value = '';
+            document.getElementById('rubricVersion').value = 'v1';
+            changeRubricVersion();
+            updateCandidateName();
+            calculateScores();
+            return;
+        }
+
+        const candidates = getSavedCandidates();
+        const data = candidates[name];
+        if (!data) return;
+
+        // Load Header Info
+        document.getElementById('candidateName').value = data.name;
+        document.getElementById('rubricVersion').value = data.version || 'v1';
+        changeRubricVersion();
+        updateCandidateName();
+
+        // Clear existing selections
+        document.getElementById('rubricForm').reset();
+
+        // Load Radio Scores
+        if (data.scores) {
+            Object.keys(data.scores).forEach(key => {
+                const radio = document.querySelector(`input[name="${key}"][value="${data.scores[key]}"]`);
+                if (radio) radio.checked = true;
+            });
+        }
+
+        // Load Comments
+        if (data.comments) {
+            Object.keys(data.comments).forEach(key => {
+                const ta = document.querySelector(`textarea[name="${key}"]`);
+                if (ta) ta.value = data.comments[key];
+            });
+        }
+
+        calculateScores();
+    }
+
+    function deleteCandidate() {
+        const name = document.getElementById('candidateName').value.trim();
+        if (!name || document.getElementById('candidateSelect').value === 'new') {
+            alert('No saved candidate profile selected.');
+            return;
+        }
+
+        if (confirm(`Are you sure you want to remove ${name}'s evaluation profile?`)) {
+            const candidates = getSavedCandidates();
+            delete candidates[name];
+            localStorage.setItem('advancement_candidates', JSON.stringify(candidates));
+            
+            document.getElementById('candidateSelect').value = 'new';
+            loadCandidate();
+            populateDropdown();
+        }
+    }
+
+    // Initialize application on load
+    window.onload = () => {
+        populateDropdown();
+        changeRubricVersion();
+        updateCandidateName();
+        calculateScores();
+    };
+</script>
+
+</body>
+</html>
