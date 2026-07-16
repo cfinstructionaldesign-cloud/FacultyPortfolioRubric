@@ -26,7 +26,7 @@
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
@@ -300,12 +300,19 @@
             color: var(--primary);
         }
 
-        /* Print Styles */
+        /* Print Styles - Now Optimized for Landscape */
         @media print {
+            @page {
+                size: letter landscape; /* Forces landscape print orientation */
+                margin: 0.5in;
+            }
             body {
                 background: white;
                 padding: 0;
-                font-size: 11pt;
+                font-size: 10pt;
+            }
+            .container {
+                max-width: 100%;
             }
             .controls-bar {
                 display: none !important;
@@ -314,6 +321,10 @@
                 box-shadow: none;
                 border: 1px solid #000;
                 page-break-inside: avoid;
+                margin-bottom: 15px;
+            }
+            .options-grid {
+                grid-template-columns: repeat(4, 1fr) !important; /* Forces side-by-side columns in landscape */
             }
             .option-card {
                 border: 1px solid #ccc;
@@ -328,6 +339,7 @@
                 border: none;
                 background: transparent;
                 resize: none;
+                height: auto;
             }
         }
     </style>
