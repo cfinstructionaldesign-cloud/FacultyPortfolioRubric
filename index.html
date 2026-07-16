@@ -3,919 +3,995 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Faculty Advancement Evaluation Rubric</title>
+    <title>Faculty Promotion Evaluation Rubric</title>
     <style>
         :root {
-            --primary-color: #1a365d;
-            --secondary-color: #2b6cb0;
-            --accent-color: #319795;
-            --bg-color: #f7fafc;
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #475569;
+            --bg: #f8fafc;
             --card-bg: #ffffff;
-            --text-color: #2d3748;
-            --border-color: #e2e8f0;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --success: #059669;
         }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.5;
-            color: var(--text-color);
-            background-color: var(--bg-color);
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
             padding: 20px;
+            line-height: 1.5;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
+        }
+
+        /* Top Controls & Profile Manager */
+        .controls-bar {
             background: var(--card-bg);
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        }
-
-        h1, h2, h3 {
-            color: var(--primary-color);
-            margin-bottom: 15px;
-        }
-
-        h1 {
-            border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
-
-        .controls-header {
-            background-color: #edf2f7;
             padding: 20px;
-            border-radius: 6px;
-            margin-bottom: 30px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+            border-top: 5px solid var(--primary);
+            display: flex;
+            flex-wrap: wrap;
             gap: 15px;
-            align-items: end;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .form-group {
+        .control-group {
             display: flex;
-            flex-direction: column;
-        }
-
-        label {
-            font-weight: 600;
-            margin-bottom: 5px;
-            font-size: 0.9em;
-        }
-
-        input[type="text"], select {
-            padding: 10px;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            font-size: 1em;
-            background-color: white;
-        }
-
-        .button-group {
-            display: flex;
+            align-items: center;
             gap: 10px;
             flex-wrap: wrap;
         }
 
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        input[type="text"], select {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--primary-light);
+        }
+
         button {
-            padding: 10px 16px;
+            padding: 8px 16px;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
+            font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.2s;
+            transition: background 0.2s, transform 0.1s;
         }
 
         .btn-primary {
-            background-color: var(--secondary-color);
+            background-color: var(--primary);
             color: white;
         }
-        .btn-primary:hover { background-color: var(--primary-color); }
+        .btn-primary:hover { background-color: var(--primary-light); }
 
         .btn-success {
-            background-color: var(--accent-color);
+            background-color: var(--success);
             color: white;
         }
-        .btn-success:hover { background-color: #285e61; }
+        .btn-success:hover { background-color: #047857; }
 
         .btn-danger {
-            background-color: #e53e3e;
+            background-color: #dc2626;
             color: white;
         }
-        .btn-danger:hover { background-color: #9b2c2c; }
+        .btn-danger:hover { background-color: #b91c1c; }
 
-        .section-box {
-            margin-bottom: 40px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
+        /* Header & Summary Card */
+        .header-card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-title h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        .header-title p {
+            margin: 5px 0 0 0;
+            color: var(--secondary);
+        }
+
+        .score-display {
+            text-align: right;
+            background: #f1f5f9;
+            padding: 15px 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .score-display .total-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        .score-display .total-score {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        /* Rubric Sections */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 24px;
             overflow: hidden;
+            border: 1px solid var(--border);
         }
 
         .section-header {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 12px 20px;
+            background-color: #f8fafc;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .section-header h2 {
-            color: white;
             margin: 0;
-            font-size: 1.2em;
+            font-size: 1.25rem;
+            color: var(--primary);
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
+        .section-score-badge {
+            font-weight: 700;
+            background: #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text);
         }
 
-        th, td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid var(--border-color);
+        .criterion-row {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
         }
-
-        th {
-            background-color: #f8fafc;
-            font-weight: 600;
-            color: var(--primary-color);
-            font-size: 0.9em;
-            text-transform: uppercase;
-        }
-
-        td.radio-cell {
-            text-align: center;
-            vertical-align: middle;
-            background-color: #fff;
-        }
-
-        td.radio-cell:hover {
-            background-color: #ebf8ff;
-            cursor: pointer;
-        }
-
-        input[type="radio"] {
-            transform: scale(1.3);
-            cursor: pointer;
+        .criterion-row:last-child {
+            border-bottom: none;
         }
 
         .criterion-title {
-            font-weight: bold;
-            display: block;
-            margin-bottom: 4px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            color: var(--text);
         }
 
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .option-card {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #ffffff;
+        }
+
+        .option-card:hover {
+            border-color: var(--primary-light);
+            background: #f8fafc;
+        }
+
+        .option-card.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+            box-shadow: 0 0 0 1px var(--primary);
+        }
+
+        .option-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .option-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 4px;
+        }
+
+        .option-text {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            flex-grow: 1;
+        }
+
+        /* Comments Area */
         .comments-section {
-            padding: 15px;
-            background-color: #f8fafc;
-            border-top: 1px solid var(--border-color);
+            padding: 16px 24px;
+            background: #f8fafc;
+            border-top: 1px solid var(--border);
         }
 
-        textarea {
+        .comments-section label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+        }
+
+        .comments-section textarea {
             width: 100%;
+            box-sizing: border-box;
             padding: 10px;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
             resize: vertical;
             min-height: 60px;
-            font-family: inherit;
         }
 
-        .section-footer {
-            background-color: #edf2f7;
-            padding: 10px 20px;
-            text-align: right;
-            font-weight: bold;
-            font-size: 1.1em;
-            color: var(--primary-color);
+        /* Summary Table */
+        .summary-table-container {
+            padding: 24px;
         }
-
-        .summary-table {
-            margin-top: 30px;
-            border: 2px solid var(--primary-color);
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
         }
-
-        .summary-table th {
-            background-color: var(--primary-color);
-            color: white;
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
         }
-
-        .summary-table tr:last-child {
-            background-color: #edf2f7;
-            font-weight: bold;
-            font-size: 1.2em;
+        th {
+            background-color: #f1f5f9;
+            color: var(--secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
         }
-
-        .status-msg {
-            color: var(--accent-color);
-            font-weight: bold;
-            margin-top: 10px;
-            display: none;
+        tr:last-child td {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
         }
 
         /* Print Styles */
         @media print {
             body {
-                background-color: white;
+                background: white;
                 padding: 0;
-            }
-            .container {
-                box-shadow: none;
-                padding: 0;
-                max-width: 100%;
-            }
-            .controls-header, .button-group, #statusMsg, .no-print {
-                display: none !important;
-            }
-            .section-box {
-                page-break-inside: avoid;
-                margin-bottom: 20px;
-            }
-            table {
                 font-size: 11pt;
             }
-            th, td {
-                padding: 8px;
+            .controls-bar {
+                display: none !important;
             }
-            input[type="text"], textarea {
+            .section-card, .header-card {
+                box-shadow: none;
+                border: 1px solid #000;
+                page-break-inside: avoid;
+            }
+            .option-card {
+                border: 1px solid #ccc;
+            }
+            .option-card.selected {
+                border: 2px solid #000;
+                background: #f0f0f0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            textarea {
                 border: none;
                 background: transparent;
-                padding: 0;
-                font-weight: bold;
+                resize: none;
             }
-            .print-header {
-                display: block !important;
-                margin-bottom: 20px;
-                border-bottom: 2px solid #000;
-                padding-bottom: 10px;
-            }
-        }
-
-        .print-header {
-            display: none;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <div class="print-header">
-        <h1>Candidate Evaluation Report</h1>
-        <p><strong>Candidate Name:</strong> <span id="printCandidateName"></span></p>
-        <p><strong>Rubric Version:</strong> <span id="printRubricVersion"></span></p>
-        <p><strong>Date:</strong> <span id="printDate"></span></p>
+    <div class="controls-bar">
+        <div class="control-group">
+            <label for="candidateSelect">Saved Reviews:</label>
+            <select id="candidateSelect" onchange="loadSelectedCandidate()"></select>
+            <button class="btn-primary" onclick="createNewCandidate()">+ New Candidate</button>
+            <button class="btn-danger" onclick="deleteCurrentCandidate()">Delete</button>
+        </div>
+        <div class="control-group">
+            <label for="rankSelect" id="rankSelectLabel">Rank Rubric:</label>
+            <select id="rankSelect" onchange="changeRank()">
+                <option value="Assistant Professor">Assistant Professor</option>
+                <option value="Associate Professor">Associate Professor</option>
+                <option value="Professor">Professor</option>
+                <option value="Senior Professor">Senior Professor</option>
+            </select>
+            <button class="btn-success" onclick="window.print()">Print / Save PDF</button>
+        </div>
     </div>
 
-    <h1>Faculty Advancement Committee Review</h1>
-
-    <div class="controls-header">
-        <div class="form-group">
-            <label for="candidateSelect">Select Candidate Profile</label>
-            <select id="candidateSelect" onchange="loadCandidate()">
-                <option value="new">-- Create New Candidate --</option>
-            </select>
+    <div class="header-card">
+        <div class="header-title">
+            <h1 id="displayRankTitle">Assistant Professor Evaluation</h1>
+            <div style="margin-top: 10px; display: flex; gap: 15px; align-items: center;">
+                <label for="candidateName">Candidate Name:</label>
+                <input type="text" id="candidateName" placeholder="Enter faculty name..." oninput="saveCurrentState()" style="font-size: 1.1rem; font-weight: bold; width: 250px;">
+            </div>
         </div>
-
-        <div class="form-group">
-            <label for="candidateName">Candidate Name</label>
-            <input type="text" id="candidateName" placeholder="Enter full name" oninput="updateCandidateName()">
+        <div class="score-display">
+            <div class="total-label">Weighted Final Score</div>
+            <div class="total-score" id="totalWeightedScore">0.00%</div>
         </div>
-
-        <div class="form-group">
-            <label for="rubricVersion">Rubric Rank / Version</label>
-            <select id="rubricVersion" onchange="changeRubricVersion()">
-                <option value="v1">Standard / Track 1 (1+ Example required)</option>
-                <option value="v4">Intermediate / Track 2 (2-3+ Examples required)</option>
-                <option value="v3">Advanced / Track 3 (3-4+ Examples required)</option>
-            </select>
-        </div>
-
-        <div class="button-group">
-            <button class="btn-primary" onclick="saveCandidate()">Save Progress</button>
-            <button class="btn-success" onclick="window.print()">Print to PDF</button>
-            <button class="btn-danger" onclick="deleteCandidate()">Delete Profile</button>
-        </div>
-        <div id="statusMsg" class="status-msg">Progress saved locally!</div>
     </div>
 
-    <form id="rubricForm">
-        <!-- 1. VITA -->
-        <div class="section-box">
-            <div class="section-header">
-                <h2>1. Vita</h2>
-                <span>Maximum: 2.0 points</span>
-            </div>
-            <table>
+    <div id="rubricContainer"></div>
+
+    <div class="section-card">
+        <div class="section-header">
+            <h2>Evaluation Summary & Weight Distribution</h2>
+        </div>
+        <div class="summary-table-container">
+            <table id="summaryTable">
                 <thead>
                     <tr>
-                        <th style="width: 25%;">Criterion</th>
-                        <th style="width: 20%;">Full Marks (2.0)</th>
-                        <th style="width: 20%;">Partial Marks (1.5)</th>
-                        <th style="width: 20%;">Minimal Credit (1.0)</th>
-                        <th style="width: 10%;">No Marks (0.0)</th>
+                        <th>Section</th>
+                        <th>Point Range</th>
+                        <th>Score Earned</th>
+                        <th>Weight</th>
+                        <th>Weighted Contribution</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td><span class="criterion-title">Vita Format & Growth</span></td>
-                        <td class="radio-cell" onclick="selectRadio('vita', 2.0)"><input type="radio" name="vita" value="2.0" onchange="calculateScores()"><br><small>Complete, current, professionally formatted; strong organization reflecting sustained growth.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('vita', 1.5)"><input type="radio" name="vita" value="1.5" onchange="calculateScores()"><br><small>Includes required info and understandable. Growth present but not thorough.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('vita', 1.0)"><input type="radio" name="vita" value="1.0" onchange="calculateScores()"><br><small>Information present but lacks clarity, detail, or organization.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('vita', 0.0)"><input type="radio" name="vita" value="0.0" onchange="calculateScores()"><br><small>Missing, incomplete, outdated, or disorganized.</small></td>
-                    </tr>
-                </tbody>
+                <tbody id="summaryTableBody">
+                    </tbody>
             </table>
-            <div class="comments-section">
-                <label>Comments:</label>
-                <textarea name="vita_comments" placeholder="Enter committee observations..."></textarea>
-            </div>
-            <div class="section-footer">Total Points: <span id="score-1">0.00</span> / 2.0</div>
         </div>
-
-        <!-- 2. TEACHING EFFECTIVENESS -->
-        <div class="section-box">
-            <div class="section-header">
-                <h2>2. Teaching Effectiveness</h2>
-                <span>Maximum: 2.0 points</span>
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width: 25%;">Criterion</th>
-                        <th style="width: 25%;">Full Marks</th>
-                        <th style="width: 25%;">Partial / Minimal Credit</th>
-                        <th style="width: 15%;">No Marks (0.0)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><span class="criterion-title">a. Guiding Principles</span>Max: 0.10 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('teach_a', 0.10)"><input type="radio" name="teach_a" value="0.10" onchange="calculateScores()"><br><small><strong>(0.10)</strong> Clear explanation of instructional approaches and strategies.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('teach_a', 0.07)"><input type="radio" name="teach_a" value="0.07" onchange="calculateScores()"><br><small><strong>(0.07)</strong> Limited specificity.<br><strong>(0.03)</strong> <input type="radio" name="teach_a" value="0.03" onchange="calculateScores()"> Superficial mention.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('teach_a', 0.00)"><input type="radio" name="teach_a" value="0.00" onchange="calculateScores()"><br><small>Not addressed.</small></td>
-                    </tr>
-                    <tr>
-                        <td><span class="criterion-title">b. Personal Teaching Goals</span>Max: 0.10 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('teach_b', 0.10)"><input type="radio" name="teach_b" value="0.10" onchange="calculateScores()"><br><small><strong>(0.10)</strong> Specific, measurable, forward-looking goals aligned with strategy.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('teach_b', 0.07)"><input type="radio" name="teach_b" value="0.07" onchange="calculateScores()"><br><small><strong>(0.07)</strong> Lacks clear alignment.<br><strong>(0.03)</strong> <input type="radio" name="teach_b" value="0.03" onchange="calculateScores()"> Vague or general goals.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('teach_b', 0.00)"><input type="radio" name="teach_b" value="0.00" onchange="calculateScores()"><br><small>Missing or not future-focused.</small></td>
-                    </tr>
-                    <tr>
-                        <td><span class="criterion-title">c. Teaching Responsibilities</span>Max: 0.40 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('teach_c', 0.40)"><input type="radio" name="teach_c" value="0.40" onchange="calculateScores()"><br><small><strong>(0.40)</strong> Thorough description of instructional responsibilities and load.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('teach_c', 0.30)"><input type="radio" name="teach_c" value="0.30" onchange="calculateScores()"><br><small><strong>(0.30)</strong> Missing key detail.<br><strong>(0.15)</strong> <input type="radio" name="teach_c" value="0.15" onchange="calculateScores()"> Incomplete description.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('teach_c', 0.00)"><input type="radio" name="teach_c" value="0.00" onchange="calculateScores()"><br><small>Missing or inadequately described.</small></td>
-                    </tr>
-                    <tr>
-                        <td><span class="criterion-title">d. Evidence of Teaching Effectiveness</span>Max: 0.50 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('teach_d', 0.50)"><input type="radio" name="teach_d" value="0.50" onchange="calculateScores()"><br><small id="text_teach_d_full"><strong>(0.50)</strong> At least 1 well-developed, documented, supportive example.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('teach_d', 0.35)"><input type="radio" name="teach_d" id="radio_teach_d_part" value="0.35" onchange="calculateScores()"><br><small id="text_teach_d_part"><strong>(0.35)</strong> At least 2 well-developed examples.<br><strong>(0.20)</strong> <input type="radio" name="teach_d" value="0.20" onchange="calculateScores()"> Limited or general evidence.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('teach_d', 0.00)"><input type="radio" name="teach_d" value="0.00" onchange="calculateScores()"><br><small>No evidence provided.</small></td>
-                    </tr>
-                    <tr>
-                        <td><span class="criterion-title">e. Evidence of Learning Effectiveness</span>Max: 0.50 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('teach_e', 0.50)"><input type="radio" name="teach_e" value="0.50" onchange="calculateScores()"><br><small id="text_teach_e_full"><strong>(0.50)</strong> At least 1 supported, documented example of student learning success.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('teach_e', 0.35)"><input type="radio" name="teach_e" id="radio_teach_e_part" value="0.35" onchange="calculateScores()"><br><small id="text_teach_e_part"><strong>(0.35)</strong> Two documented examples.<br><strong>(0.20)</strong> <input type="radio" name="teach_e" value="0.20" onchange="calculateScores()"> Minimal evidence or only 1 example.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('teach_e', 0.00)"><input type="radio" name="teach_e" value="0.00" onchange="calculateScores()"><br><small>No evidence provided.</small></td>
-                    </tr>
-                    <tr>
-                        <td><span class="criterion-title">f. Student/Peer Evaluations</span>Max: 0.40 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('teach_f', 0.40)"><input type="radio" name="teach_f" value="0.40" onchange="calculateScores()"><br><small id="text_teach_f_full"><strong>(0.40)</strong> At least 1 example demonstrating intentional improvement from feedback.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('teach_f', 0.30)"><input type="radio" name="teach_f" id="radio_teach_f_part" value="0.30" onchange="calculateScores()"><br><small id="text_teach_f_part"><strong>(0.30)</strong> At least 2 examples.<br><strong>(0.20)</strong> <input type="radio" name="teach_f" value="0.20" onchange="calculateScores()"> Mentions feedback without showing response.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('teach_f', 0.00)"><input type="radio" name="teach_f" value="0.00" onchange="calculateScores()"><br><small>Missing or not used meaningfully.</small></td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="comments-section">
-                <label>Comments:</label>
-                <textarea name="teach_comments" placeholder="Enter committee observations..."></textarea>
-            </div>
-            <div class="section-footer">Total Points: <span id="score-2">0.00</span> / 2.0</div>
-        </div>
-
-        <!-- 3. PROFESSIONAL DEVELOPMENT -->
-        <div class="section-box">
-            <div class="section-header">
-                <h2>3. Professional Development</h2>
-                <span>Maximum: 2.0 points</span>
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width: 25%;">Criterion</th>
-                        <th style="width: 25%;">Full Marks (0.50)</th>
-                        <th style="width: 25%;">Partial / Minimal Credit</th>
-                        <th style="width: 15%;">No Marks (0.0)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><span class="criterion-title">a. Field of Study</span>Max: 0.50 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('dev_a', 0.50)"><input type="radio" name="dev_a" value="0.50" onchange="calculateScores()"><br><small>Intentional engagement demonstrating growth and current expertise.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('dev_a', 0.35)"><input type="radio" name="dev_a" value="0.35" onchange="calculateScores()"><br><small><strong>(0.35)</strong> Episodic/limited depth.<br><strong>(0.25)</strong> <input type="radio" name="dev_a" value="0.25" onchange="calculateScores()"> Minimal engagement.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('dev_a', 0.00)"><input type="radio" name="dev_a" value="0.00" onchange="calculateScores()"><br><small>No engagement provided.</small></td>
-                    </tr>
-                    <tr>
-                        <td><span class="criterion-title">b. Teaching Strategies & Tech</span>Max: 0.50 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('dev_b', 0.50)"><input type="radio" name="dev_b" value="0.50" onchange="calculateScores()"><br><small>Thoroughly describes strategy development and instructional technology use.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('dev_b', 0.35)"><input type="radio" name="dev_b" value="0.35" onchange="calculateScores()"><br><small><strong>(0.35)</strong> Attempted/limited tech.<br><strong>(0.20)</strong> <input type="radio" name="dev_b" value="0.20" onchange="calculateScores()"> Minimal engagement.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('dev_b', 0.00)"><input type="radio" name="dev_b" value="0.00" onchange="calculateScores()"><br><small>No evidence provided.</small></td>
-                    </tr>
-                    <tr>
-                        <td><span class="criterion-title">c. Professional Organizations</span>Max: 0.50 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('dev_c', 0.50)"><input type="radio" name="dev_c" value="0.50" onchange="calculateScores()"><br><small>Demonstrates active participation in relevant professional organizations.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('dev_c', 0.35)"><input type="radio" name="dev_c" value="0.35" onchange="calculateScores()"><br><small><strong>(0.35)</strong> Limited frequency/impact.<br><strong>(0.20)</strong> <input type="radio" name="dev_c" value="0.20" onchange="calculateScores()"> Minimal participation.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('dev_c', 0.00)"><input type="radio" name="dev_c" value="0.00" onchange="calculateScores()"><br><small>No participation provided.</small></td>
-                    </tr>
-                    <tr>
-                        <td><span class="criterion-title">d. Application to Teaching</span>Max: 0.50 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('dev_d', 0.50)"><input type="radio" name="dev_d" value="0.50" onchange="calculateScores()"><br><small id="text_dev_d_full">At least 1 documented example showing how PD led to student instructional improvement.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('dev_d', 0.35)"><input type="radio" name="dev_d" id="radio_dev_d_part" value="0.35" onchange="calculateScores()"><br><small id="text_dev_d_part"><strong>(0.35)</strong> At least 2 examples.<br><strong>(0.20)</strong> <input type="radio" name="dev_d" value="0.20" onchange="calculateScores()"> Minimal/indirect evidence.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('dev_d', 0.00)"><input type="radio" name="dev_d" value="0.00" onchange="calculateScores()"><br><small>No evidence of application.</small></td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="comments-section">
-                <label>Comments:</label>
-                <textarea name="dev_comments" placeholder="Enter committee observations..."></textarea>
-            </div>
-            <div class="section-footer">Total Points: <span id="score-3">0.00</span> / 2.0</div>
-        </div>
-
-        <!-- 4. SERVICE -->
-        <div class="section-box">
-            <div class="section-header">
-                <h2>4. Service (Two Categories, 1.0 Each)</h2>
-                <span>Maximum: 2.0 points</span>
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width: 25%;">Criterion</th>
-                        <th style="width: 25%;">Full Marks (1.0)</th>
-                        <th style="width: 25%;">Partial / Minimal Credit</th>
-                        <th style="width: 15%;">No Marks (0.0)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><span class="criterion-title">Service Category 1</span>Max: 1.0 pt</td>
-                        <td class="radio-cell" onclick="selectRadio('srv_1', 1.0)"><input type="radio" name="srv_1" value="1.0" onchange="calculateScores()"><br><small id="text_srv_1_full">Meaningful service with clear impact/leadership. At least 1 piece of supporting evidence.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('srv_1', 0.75)"><input type="radio" name="srv_1" id="radio_srv_1_part" value="0.75" onchange="calculateScores()"><br><small id="text_srv_1_part"><strong>(0.75)</strong> Two documented pieces.<br><strong>(0.40)</strong> <input type="radio" name="srv_1" value="0.40" onchange="calculateScores()"> Limited participation/minimal impact.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('srv_1', 0.00)"><input type="radio" name="srv_1" value="0.00" onchange="calculateScores()"><br><small>No meaningful service provided.</small></td>
-                    </tr>
-                    <tr>
-                        <td><span class="criterion-title">Service Category 2</span>Max: 1.0 pt</td>
-                        <td class="radio-cell" onclick="selectRadio('srv_2', 1.0)"><input type="radio" name="srv_2" value="1.0" onchange="calculateScores()"><br><small id="text_srv_2_full">Meaningful service with clear impact/leadership. At least 1 piece of supporting evidence.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('srv_2', 0.75)"><input type="radio" name="srv_2" id="radio_srv_2_part" value="0.75" onchange="calculateScores()"><br><small id="text_srv_2_part"><strong>(0.75)</strong> One documented piece.<br><strong>(0.40)</strong> <input type="radio" name="srv_2" value="0.40" onchange="calculateScores()"> Limited participation/minimal impact.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('srv_2', 0.00)"><input type="radio" name="srv_2" value="0.00" onchange="calculateScores()"><br><small>No meaningful service provided.</small></td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="comments-section">
-                <label>Comments:</label>
-                <textarea name="srv_comments" placeholder="Enter committee observations..."></textarea>
-            </div>
-            <div class="section-footer">Total Points: <span id="score-4">0.00</span> / 2.0</div>
-        </div>
-
-        <!-- 5. APPLICATION LETTER -->
-        <div class="section-box">
-            <div class="section-header">
-                <h2>5. Application Letter</h2>
-                <span>Maximum: 1.0 points</span>
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width: 25%;">Criterion</th>
-                        <th style="width: 25%;">Full Marks (0.50)</th>
-                        <th style="width: 25%;">Partial / Minimal Credit</th>
-                        <th style="width: 15%;">No Marks (0.0)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><span class="criterion-title">a. Readiness to Advance</span>Max: 0.50 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('app_a', 0.50)"><input type="radio" name="app_a" value="0.50" onchange="calculateScores()"><br><small>Demonstrates readiness aligned with rank expectations and achievements.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('app_a', 0.30)"><input type="radio" name="app_a" value="0.30" onchange="calculateScores()"><br><small><strong>(0.30)</strong> Alignment unclear.<br><strong>(0.20)</strong> <input type="radio" name="app_a" value="0.20" onchange="calculateScores()"> General statement with limited detail.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('app_a', 0.00)"><input type="radio" name="app_a" value="0.00" onchange="calculateScores()"><br><small>Does not demonstrate readiness.</small></td>
-                    </tr>
-                    <tr>
-                        <td><span class="criterion-title">b. Classroom Observations</span>Max: 0.50 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('app_b', 0.50)"><input type="radio" name="app_b" value="0.50" onchange="calculateScores()"><br><small>Includes two recent supervisor observations.</small></td>
-                        <td></td>
-                        <td class="radio-cell" onclick="selectRadio('app_b', 0.00)"><input type="radio" name="app_b" value="0.00" onchange="calculateScores()"><br><small>Does not include two recent observations.</small></td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="comments-section">
-                <label>Comments:</label>
-                <textarea name="app_comments" placeholder="Enter committee observations..."></textarea>
-            </div>
-            <div class="section-footer">Total Points: <span id="score-5">0.00</span> / 1.0</div>
-        </div>
-
-        <!-- 6. OVERALL PROFESSIONALISM -->
-        <div class="section-box">
-            <div class="section-header">
-                <h2>6. Overall Professionalism</h2>
-                <span>Maximum: 1.0 points</span>
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th style="width: 25%;">Criterion</th>
-                        <th style="width: 25%;">Full Marks (0.25)</th>
-                        <th style="width: 25%;">Partial / Minimal Credit</th>
-                        <th style="width: 15%;">No Marks (0.0)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><span class="criterion-title">a. Presentation</span>Max: 0.25 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('prof_a', 0.25)"><input type="radio" name="prof_a" value="0.25" onchange="calculateScores()"><br><small>Visually polished and professional. Consistent formatting throughout.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('prof_a', 0.125)"><input type="radio" name="prof_a" value="0.125" onchange="calculateScores()"><br><small><strong>(0.125)</strong> Neat, minor issues.<br><strong>(0.10)</strong> <input type="radio" name="prof_a" value="0.10" onchange="calculateScores()"> Inconsistent formatting/layout.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('prof_a', 0.00)"><input type="radio" name="prof_a" value="0.00" onchange="calculateScores()"><br><small>Lacks professional presentation.</small></td>
-                    </tr>
-                    <tr>
-                        <td><span class="criterion-title">b. Sentence Structure</span>Max: 0.25 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('prof_b', 0.25)"><input type="radio" name="prof_b" value="0.25" onchange="calculateScores()"><br><small>Sentences clear, varied, well-constructed. Ideas flow concisely.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('prof_b', 0.125)"><input type="radio" name="prof_b" value="0.125" onchange="calculateScores()"><br><small><strong>(0.125)</strong> Minor awkward phrasing.<br><strong>(0.10)</strong> <input type="radio" name="prof_b" value="0.10" onchange="calculateScores()"> Repetitive or occasionally unclear.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('prof_b', 0.00)"><input type="radio" name="prof_b" value="0.00" onchange="calculateScores()"><br><small>Frequently unclear or incorrect.</small></td>
-                    </tr>
-                    <tr>
-                        <td><span class="criterion-title">c. Paragraph Organization</span>Max: 0.25 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('prof_c', 0.25)"><input type="radio" name="prof_c" value="0.25" onchange="calculateScores()"><br><small>Well organized, clear topic sentences and logical progression.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('prof_c', 0.125)"><input type="radio" name="prof_c" value="0.125" onchange="calculateScores()"><br><small><strong>(0.125)</strong> Weak transitions occasionally.<br><strong>(0.10)</strong> <input type="radio" name="prof_c" value="0.10" onchange="calculateScores()"> Inconsistent/loosely connected.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('prof_c', 0.00)"><input type="radio" name="prof_c" value="0.00" onchange="calculateScores()"><br><small>Poorly organized or unfocused.</small></td>
-                    </tr>
-                    <tr>
-                        <td><span class="criterion-title">d. Grammar & Punctuation</span>Max: 0.25 pts</td>
-                        <td class="radio-cell" onclick="selectRadio('prof_d', 0.25)"><input type="radio" name="prof_d" value="0.25" onchange="calculateScores()"><br><small>Consistently correct. Rare errors do not distract.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('prof_d', 0.125)"><input type="radio" name="prof_d" value="0.125" onchange="calculateScores()"><br><small><strong>(0.125)</strong> Minor errors present.<br><strong>(0.10)</strong> <input type="radio" name="prof_d" value="0.10" onchange="calculateScores()"> Noticeable errors throughout.</small></td>
-                        <td class="radio-cell" onclick="selectRadio('prof_d', 0.00)"><input type="radio" name="prof_d" value="0.00" onchange="calculateScores()"><br><small>Frequent errors significantly hinder readability.</small></td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="comments-section">
-                <label>Comments:</label>
-                <textarea name="prof_comments" placeholder="Enter committee observations..."></textarea>
-            </div>
-            <div class="section-footer">Total Points: <span id="score-6">0.00</span> / 1.0</div>
-        </div>
-
-        <!-- SUMMARY TABLE -->
-        <h2>Final Evaluation Summary</h2>
-        <table class="summary-table">
-            <thead>
-                <tr>
-                    <th>Section</th>
-                    <th>Point Range</th>
-                    <th>Raw Score</th>
-                    <th>Weight</th>
-                    <th>Weighted Percentage</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>1. Vita</td>
-                    <td>0.0 - 2.0</td>
-                    <td id="sum-score-1">0.00</td>
-                    <td>0.025 (2.5%)</td>
-                    <td id="sum-weight-1">0.00%</td>
-                </tr>
-                <tr>
-                    <td>2. Teaching Effectiveness</td>
-                    <td>0.0 - 2.0</td>
-                    <td id="sum-score-2">0.00</td>
-                    <td>0.400 (40.0%)</td>
-                    <td id="sum-weight-2">0.00%</td>
-                </tr>
-                <tr>
-                    <td>3. Professional Development</td>
-                    <td>0.0 - 2.0</td>
-                    <td id="sum-score-3">0.00</td>
-                    <td>0.250 (25.0%)</td>
-                    <td id="sum-weight-3">0.00%</td>
-                </tr>
-                <tr>
-                    <td>4. Service</td>
-                    <td>0.0 - 2.0</td>
-                    <td id="sum-score-4">0.00</td>
-                    <td>0.250 (25.0%)</td>
-                    <td id="sum-weight-4">0.00%</td>
-                </tr>
-                <tr>
-                    <td>5. Application Letter</td>
-                    <td>0.0 - 1.0</td>
-                    <td id="sum-score-5">0.00</td>
-                    <td>0.025 (2.5%)</td>
-                    <td id="sum-weight-5">0.00%</td>
-                </tr>
-                <tr>
-                    <td>6. Overall Professionalism</td>
-                    <td>0.0 - 1.0</td>
-                    <td id="sum-score-6">0.00</td>
-                    <td>0.050 (5.0%)</td>
-                    <td id="sum-weight-6">0.00%</td>
-                </tr>
-                <tr>
-                    <td colspan="4">Final Weighted Score</td>
-                    <td id="final-percentage">0.00%</td>
-                </tr>
-            </tbody>
-        </table>
-    </form>
+    </div>
 </div>
 
 <script>
-    const sectionConfigs = [
-        { id: 1, max: 2.0, weight: 0.025, fields: ['vita'] },
-        { id: 2, max: 2.0, weight: 0.400, fields: ['teach_a', 'teach_b', 'teach_c', 'teach_d', 'teach_e', 'teach_f'] },
-        { id: 3, max: 2.0, weight: 0.250, fields: ['dev_a', 'dev_b', 'dev_c', 'dev_d'] },
-        { id: 4, max: 2.0, weight: 0.250, fields: ['srv_1', 'srv_2'] },
-        { id: 5, max: 1.0, weight: 0.025, fields: ['app_a', 'app_b'] },
-        { id: 6, max: 1.0, weight: 0.050, fields: ['prof_a', 'prof_b', 'prof_c', 'prof_d'] }
+    /* CONFIGURATION: Set to a rank string (e.g., 'Assistant Professor') to lock this file to a single rank. Set to null for multi-rank dropdown. */
+    const LOCKED_RANK = null; 
+
+    // Rubric Structure & Dynamic Text Definitions
+    const RUBRIC_DATA = [
+        {
+            id: "vita",
+            title: "1. Vita",
+            maxPoints: 2.0,
+            weight: 0.025,
+            criteria: [
+                {
+                    id: "vita_score",
+                    title: "Vita Evaluation",
+                    options: [
+                        { label: "Full Marks", points: 2.0, text: "Complete, current, professionally formatted; clearly presents degrees, experience, and service with strong organization that reflects sustained professional growth appropriate to rank." },
+                        { label: "Partial Marks", points: 1.5, text: "Includes required information and is understandable, though organization or formatting may reduce clarity. Professional growth is present but not thorough." },
+                        { label: "Minimal Credit", points: 1.0, text: "Information is present but lacks clarity, detail, or organization needed to convey experience or growth." },
+                        { label: "No Marks", points: 0.0, text: "Missing, incomplete, outdated, or disorganized to the point of preventing evaluation." }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "teaching",
+            title: "2. Teaching Effectiveness",
+            maxPoints: 2.0,
+            weight: 0.40,
+            criteria: [
+                {
+                    id: "teach_a",
+                    title: "a. Guiding Principles and Approach to Teaching/Learning Process",
+                    options: [
+                        { label: "Full Marks", points: 0.10, text: "Provides a clear explanation of instructional approaches and learning strategies used to support learning." },
+                        { label: "Partial Marks", points: 0.07, text: "Describes approach but with limited specificity." },
+                        { label: "Minimal Credit", points: 0.03, text: "Superficial or inconsistent mention of instructional approach." },
+                        { label: "No Marks", points: 0.00, text: "Not addressed." }
+                    ]
+                },
+                {
+                    id: "teach_b",
+                    title: "b. Personal Teaching Goals (Next 5 Years)",
+                    options: [
+                        { label: "Full Marks", points: 0.10, text: "Specific, measurable, forward-looking goals aligned with instructional strategy and professional growth." },
+                        { label: "Partial Marks", points: 0.07, text: "Future-oriented goals but lacking specificity or clear alignment and connection to subject/department." },
+                        { label: "Minimal Credit", points: 0.03, text: "Vague or general goals loosely tied to practice." },
+                        { label: "No Marks", points: 0.00, text: "Goals missing or not future-focused." }
+                    ]
+                },
+                {
+                    id: "teach_c",
+                    title: "c. Description of Teaching Responsibilities",
+                    options: [
+                        { label: "Full Marks", points: 0.40, text: "A thorough description of instructional responsibilities and load." },
+                        { label: "Partial Marks", points: 0.30, text: "Responsibilities described but missing key detail." },
+                        { label: "Minimal Credit", points: 0.15, text: "Incomplete description of responsibilities." },
+                        { label: "No Marks", points: 0.00, text: "Responsibilities missing or inadequately described." }
+                    ]
+                },
+                {
+                    id: "teach_d",
+                    title: "d. Evidence of Teaching Effectiveness",
+                    dynamicOptions: (rank) => {
+                        if (rank === "Senior Professor") {
+                            return [
+                                { label: "Full Marks", points: 0.50, text: "At least four well-developed, documented, supportive examples demonstrating guiding principles, teaching practices, or strategies, including how implemented." },
+                                { label: "Partial Marks", points: 0.35, text: "At least three well-developed, documented examples demonstrating guiding principles, teaching practices, or strategies." },
+                                { label: "Minimal Credit", points: 0.20, text: "Limited or general evidence of teaching effectiveness." },
+                                { label: "No Marks", points: 0.00, text: "No evidence provided." }
+                            ];
+                        } else if (rank === "Professor") {
+                            return [
+                                { label: "Full Marks", points: 0.50, text: "At least three well-developed, documented, supportive examples demonstrating guiding principles, teaching practices, or strategies, including how implemented." },
+                                { label: "Partial Marks", points: 0.35, text: "At least two well-developed, documented examples demonstrating guiding principles, teaching practices, or strategies." },
+                                { label: "Minimal Credit", points: 0.20, text: "Limited or general evidence of teaching effectiveness." },
+                                { label: "No Marks", points: 0.00, text: "No evidence provided." }
+                            ];
+                        } else {
+                            // Assistant & Associate
+                            return [
+                                { label: "Full Marks", points: 0.50, text: "At least one well-developed, documented, supportive example demonstrating guiding principles, teaching practices, or strategies, including how implemented." },
+                                { label: "Minimal Credit", points: 0.20, text: "Limited or general evidence of teaching effectiveness." },
+                                { label: "No Marks", points: 0.00, text: "No evidence provided." }
+                            ];
+                        }
+                    }
+                },
+                {
+                    id: "teach_e",
+                    title: "e. Evidence of Learning Effectiveness",
+                    dynamicOptions: (rank) => {
+                        if (rank === "Senior Professor") {
+                            return [
+                                { label: "Full Marks", points: 0.50, text: "At least four supported, documented examples of student learning success or growth." },
+                                { label: "Partial Marks", points: 0.35, text: "Three documented examples of student learning success or growth." },
+                                { label: "Minimal Credit", points: 0.20, text: "Minimal or indirect evidence of learning effectiveness, or only two or fewer examples provided." },
+                                { label: "No Marks", points: 0.00, text: "No evidence provided." }
+                            ];
+                        } else if (rank === "Professor") {
+                            return [
+                                { label: "Full Marks", points: 0.50, text: "At least three supported, documented examples of student learning success or growth." },
+                                { label: "Partial Marks", points: 0.35, text: "Two documented examples of student learning success or growth." },
+                                { label: "Minimal Credit", points: 0.20, text: "Minimal or indirect evidence of learning effectiveness, or only one example provided." },
+                                { label: "No Marks", points: 0.00, text: "No evidence provided." }
+                            ];
+                        } else {
+                            return [
+                                { label: "Full Marks", points: 0.50, text: "At least one supported, documented example of student learning success or growth." },
+                                { label: "Minimal Credit", points: 0.20, text: "Minimal or indirect evidence of learning effectiveness, or only one example provided." },
+                                { label: "No Marks", points: 0.00, text: "No evidence provided." }
+                            ];
+                        }
+                    }
+                },
+                {
+                    id: "teach_f",
+                    title: "f. Use of Student and/or Peer Evaluations",
+                    dynamicOptions: (rank) => {
+                        if (rank === "Senior Professor") {
+                            return [
+                                { label: "Full Marks", points: 0.40, text: "At least four examples that demonstrate intentional instructional improvement based on student or peer feedback, with clear evidence of applied changes." },
+                                { label: "Partial Marks", points: 0.30, text: "At least three examples that demonstrate an instructional adjustment based on student or peer feedback." },
+                                { label: "Minimal Credit", points: 0.20, text: "Mentions feedback without showing instructional response, or only two or fewer examples provided." },
+                                { label: "No Marks", points: 0.00, text: "Evaluations missing or not used meaningfully." }
+                            ];
+                        } else if (rank === "Professor") {
+                            return [
+                                { label: "Full Marks", points: 0.40, text: "At least three examples that demonstrate intentional instructional improvement based on student or peer feedback, with clear evidence of applied changes." },
+                                { label: "Partial Marks", points: 0.30, text: "At least two examples that demonstrate some instructional adjustment based on student or peer feedback." },
+                                { label: "Minimal Credit", points: 0.20, text: "Mentions feedback without showing instructional response, or only one example provided." },
+                                { label: "No Marks", points: 0.00, text: "Evaluations missing or not used meaningfully." }
+                            ];
+                        } else {
+                            return [
+                                { label: "Full Marks", points: 0.40, text: "At least one example that demonstrates intentional instructional improvement based on student or peer feedback, with clear evidence of applied changes." },
+                                { label: "Minimal Credit", points: 0.20, text: "Mentions feedback without showing instructional response, or only one example provided." },
+                                { label: "No Marks", points: 0.00, text: "Evaluations missing or not used meaningfully." }
+                            ];
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            id: "prof_dev",
+            title: "3. Professional Development",
+            maxPoints: 2.0,
+            weight: 0.25,
+            criteria: [
+                {
+                    id: "dev_a",
+                    title: "a. Field of Study",
+                    options: [
+                        { label: "Full Marks", points: 0.50, text: "Intentional engagement activities demonstrating growth, improvement, and current expertise in the discipline." },
+                        { label: "Partial Marks", points: 0.35, text: "Engagement is present but episodic or limited in depth." },
+                        { label: "Minimal Credit", points: 0.25, text: "Minimal engagement with the field." },
+                        { label: "No Marks", points: 0.00, text: "No engagement provided." }
+                    ]
+                },
+                {
+                    id: "dev_b",
+                    title: "b. Teaching Strategies (Including Technology)",
+                    options: [
+                        { label: "Full Marks", points: 0.50, text: "Thoroughly describes development of teaching strategies and instructional use of technology with clear instructional application." },
+                        { label: "Partial Marks", points: 0.35, text: "Some teaching strategies attempted, though application may be limited, or mention of technology is missing." },
+                        { label: "Minimal Credit", points: 0.20, text: "Minimal engagement with improving teaching strategies." },
+                        { label: "No Marks", points: 0.00, text: "No evidence of teaching strategy development." }
+                    ]
+                },
+                {
+                    id: "dev_c",
+                    title: "c. Participation in Professional Organizations",
+                    options: [
+                        { label: "Full Marks", points: 0.50, text: "Demonstrates active participation in relevant professional organizations." },
+                        { label: "Partial Marks", points: 0.35, text: "Participation in organizations present but limited in frequency or impact." },
+                        { label: "Minimal Credit", points: 0.20, text: "Minimal or superficial participation in organizations." },
+                        { label: "No Marks", points: 0.00, text: "No participation provided." }
+                    ]
+                },
+                {
+                    id: "dev_d",
+                    title: "d. Application of Professional Development to Teaching",
+                    dynamicOptions: (rank) => {
+                        if (rank === "Senior Professor") {
+                            return [
+                                { label: "Full Marks", points: 0.50, text: "At least four documented examples that show how professional development led to meaningful instructional improvement for students." },
+                                { label: "Partial Marks", points: 0.35, text: "At least three documented examples are provided that show how professional development led to meaningful instructional improvement." },
+                                { label: "Minimal Credit", points: 0.20, text: "Minimal or indirect evidence of application." },
+                                { label: "No Marks", points: 0.00, text: "No evidence of application." }
+                            ];
+                        } else if (rank === "Professor") {
+                            return [
+                                { label: "Full Marks", points: 0.50, text: "At least three documented examples that show how professional development led to meaningful instructional improvement for students." },
+                                { label: "Partial Marks", points: 0.35, text: "At least two documented examples are provided that show how professional development led to meaningful instructional improvement." },
+                                { label: "Minimal Credit", points: 0.20, text: "Minimal or indirect evidence of application." },
+                                { label: "No Marks", points: 0.00, text: "No evidence of application." }
+                            ];
+                        } else {
+                            return [
+                                { label: "Full Marks", points: 0.50, text: "At least one documented example that shows how professional development led to meaningful instructional improvement for students." },
+                                { label: "Minimal Credit", points: 0.20, text: "Minimal or indirect evidence of application." },
+                                { label: "No Marks", points: 0.00, text: "No evidence of application." }
+                            ];
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            id: "service",
+            title: "4. Service (Two Categories, 1.0 Each)",
+            maxPoints: 2.0,
+            weight: 0.25,
+            criteria: [
+                {
+                    id: "srv_cat1",
+                    title: "Service Category 1",
+                    dynamicOptions: (rank) => {
+                        if (rank === "Senior Professor") {
+                            return [
+                                { label: "Full Marks", points: 1.00, text: "Descriptions of meaningful service where clear impact, leadership, or initiative are present. At least four pieces of documented, supporting evidence present." },
+                                { label: "Partial Marks", points: 0.75, text: "Three documented pieces of supportive evidence are provided that show meaningful service with an impact present." },
+                                { label: "Minimal Credit", points: 0.40, text: "Limited participation with minimal impact, or no supporting evidence is present." },
+                                { label: "No Marks", points: 0.00, text: "No meaningful service provided." }
+                            ];
+                        } else if (rank === "Professor") {
+                            return [
+                                { label: "Full Marks", points: 1.00, text: "Descriptions of meaningful service where clear impact, leadership, or initiative are present. At least three pieces of documented, supporting evidence present." },
+                                { label: "Partial Marks", points: 0.75, text: "Two documented pieces of supportive evidence provided that show meaningful service with an impact present." },
+                                { label: "Minimal Credit", points: 0.40, text: "Limited participation with minimal impact, or no supporting evidence is present." },
+                                { label: "No Marks", points: 0.00, text: "No meaningful service provided." }
+                            ];
+                        } else {
+                            return [
+                                { label: "Full Marks", points: 1.00, text: "Descriptions of meaningful service where clear impact, leadership, or initiative are present. At least one piece of documented, supporting evidence present." },
+                                { label: "Minimal Credit", points: 0.40, text: "Limited participation with minimal impact, or no supporting evidence is present." },
+                                { label: "No Marks", points: 0.00, text: "No meaningful service provided." }
+                            ];
+                        }
+                    }
+                },
+                {
+                    id: "srv_cat2",
+                    title: "Service Category 2",
+                    dynamicOptions: (rank) => {
+                        if (rank === "Senior Professor") {
+                            return [
+                                { label: "Full Marks", points: 1.00, text: "Descriptions of meaningful service where clear impact, leadership, or initiative are present. At least four pieces of documented, supporting evidence present." },
+                                { label: "Partial Marks", points: 0.75, text: "Three documented pieces of supportive evidence provided that show meaningful service with an impact present." },
+                                { label: "Minimal Credit", points: 0.40, text: "Limited participation with minimal impact, or no supporting evidence is present." },
+                                { label: "No Marks", points: 0.00, text: "No meaningful service provided." }
+                            ];
+                        } else if (rank === "Professor") {
+                            return [
+                                { label: "Full Marks", points: 1.00, text: "Descriptions of meaningful service where clear impact, leadership, or initiative are present. At least two pieces of documented, supporting evidence present." },
+                                { label: "Partial Marks", points: 0.75, text: "One documented piece of supportive evidence provided that shows meaningful service with an impact present." },
+                                { label: "Minimal Credit", points: 0.40, text: "Limited participation with minimal impact, or no supporting evidence is present." },
+                                { label: "No Marks", points: 0.00, text: "No meaningful service provided." }
+                            ];
+                        } else {
+                            return [
+                                { label: "Full Marks", points: 1.00, text: "Descriptions of meaningful service where clear impact, leadership, or initiative are present. At least one piece of documented, supporting evidence present." },
+                                { label: "Minimal Credit", points: 0.40, text: "Limited participation with minimal impact, or no supporting evidence is present." },
+                                { label: "No Marks", points: 0.00, text: "No meaningful service provided." }
+                            ];
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            id: "app_letter",
+            title: "5. Application Letter",
+            maxPoints: 1.0,
+            weight: 0.025,
+            criteria: [
+                {
+                    id: "app_a",
+                    title: "a. Demonstrates Readiness to Advance in Rank",
+                    options: [
+                        { label: "Full Marks", points: 0.50, text: "Demonstrates readiness for advancement, aligned with rank expectations and achievements." },
+                        { label: "Partial Marks", points: 0.30, text: "Demonstrates readiness, but alignment with expectations may be unclear or disconnected from expectations." },
+                        { label: "Minimal Credit", points: 0.20, text: "General statement of readiness with limited supporting detail." },
+                        { label: "No Marks", points: 0.00, text: "Does not demonstrate readiness." }
+                    ]
+                },
+                {
+                    id: "app_b",
+                    title: "b. Supervisor’s Classroom Observations",
+                    options: [
+                        { label: "Full Marks", points: 0.50, text: "Includes two recent observations." },
+                        { label: "No Marks", points: 0.00, text: "Does not include two recent observations." }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "professionalism",
+            title: "6. Overall Professionalism",
+            maxPoints: 1.0,
+            weight: 0.05,
+            criteria: [
+                {
+                    id: "prof_a",
+                    title: "a. Presentation",
+                    options: [
+                        { label: "Full Marks", points: 0.25, text: "The portfolio is visually polished and professional. Formatting is consistent throughout, headings are clear, spacing enhances readability." },
+                        { label: "Partial Marks", points: 0.125, text: "The portfolio is neat and generally professional. Formatting is mostly consistent, with only minor issues that do not detract from readability." },
+                        { label: "Minimal Credit", points: 0.10, text: "The portfolio shows inconsistent formatting or visual organization. Issues with layout, spacing, or alignment occasionally distract from the content." },
+                        { label: "No Marks", points: 0.00, text: "The portfolio lacks professional presentation. Poor formatting, inconsistent structure, or visual clutter significantly detracts from readability." }
+                    ]
+                },
+                {
+                    id: "prof_b",
+                    title: "b. Sentence Structure and Clarity",
+                    options: [
+                        { label: "Full Marks", points: 0.25, text: "Sentences are clear, varied, and well-constructed. Ideas are expressed concisely and flow smoothly, enhancing understanding." },
+                        { label: "Partial Marks", points: 0.125, text: "Sentences are generally clear and correctly structured, with some variety. Minor awkward phrasing may be present but does not impede meaning." },
+                        { label: "Minimal Credit", points: 0.10, text: "Sentence structure is repetitive or occasionally unclear. Awkward phrasing or run-on sentences sometimes interfere with comprehension." },
+                        { label: "No Marks", points: 0.00, text: "Sentence structure is frequently unclear or incorrect. Errors consistently interfere with understanding the content." }
+                    ]
+                },
+                {
+                    id: "prof_c",
+                    title: "c. Paragraph Organization and Coherence",
+                    options: [
+                        { label: "Full Marks", points: 0.25, text: "Paragraphs are well organized, with clear topic sentences and logical progression of ideas. Transitions effectively guide the reader." },
+                        { label: "Partial Marks", points: 0.125, text: "Paragraphs are mostly well organized. Ideas are generally clear, though transitions or focus may occasionally be weak." },
+                        { label: "Minimal Credit", points: 0.10, text: "Paragraph organization is inconsistent. Some paragraphs lack clear focus or contain loosely connected ideas." },
+                        { label: "No Marks", points: 0.00, text: "Paragraphs are poorly organized or unfocused. Ideas appear disconnected, making the content difficult to follow." }
+                    ]
+                },
+                {
+                    id: "prof_d",
+                    title: "d. Grammar and Punctuation",
+                    options: [
+                        { label: "Full Marks", points: 0.25, text: "Grammar and punctuation are consistently correct. Errors, if any, are rare and do not distract from the content." },
+                        { label: "Partial Marks", points: 0.125, text: "Minor grammatical or punctuation errors are present but do not significantly affect readability or professionalism." },
+                        { label: "Minimal Credit", points: 0.10, text: "Noticeable grammar and punctuation errors occur throughout the portfolio and occasionally distract the reader." },
+                        { label: "No Marks", points: 0.00, text: "Frequent grammar and punctuation errors significantly hinder readability and professional tone." }
+                    ]
+                }
+            ]
+        }
     ];
 
-    // Helper to allow cell click selecting the radio button
-    function selectRadio(name, value) {
-        const radios = document.getElementsByName(name);
-        for(let r of radios) {
-            if(parseFloat(r.value) === value) {
-                r.checked = true;
-                break;
-            }
+    let currentRank = LOCKED_RANK || "Assistant Professor";
+    let currentCandidateId = null;
+    let evaluationState = {};
+
+    // Initialize Tool
+    window.onload = () => {
+        if (LOCKED_RANK) {
+            document.getElementById("rankSelect").style.display = "none";
+            document.getElementById("rankSelectLabel").style.display = "none";
+            currentRank = LOCKED_RANK;
         }
+        
+        initCandidatesList();
+        renderRubric();
         calculateScores();
-    }
+    };
 
-    // Dynamic Rubric Version Switcher
-    function changeRubricVersion() {
-        const ver = document.getElementById('rubricVersion').value;
-        const printVer = document.getElementById('printRubricVersion');
-        
-        if (ver === 'v1') {
-            printVer.innerText = "Standard / Track 1 (1+ Example)";
-            document.getElementById('text_teach_d_full').innerHTML = "<strong>(0.50)</strong> At least 1 well-developed, documented, supportive example.";
-            document.getElementById('radio_teach_d_part').style.display = "none";
-            document.getElementById('text_teach_d_part').innerHTML = "<strong>(0.20)</strong> <input type='radio' name='teach_d' value='0.20' onchange='calculateScores()'> Limited or general evidence.";
-            
-            document.getElementById('text_teach_e_full').innerHTML = "<strong>(0.50)</strong> At least 1 supported, documented example of student learning success.";
-            document.getElementById('radio_teach_e_part').style.display = "none";
-            document.getElementById('text_teach_e_part').innerHTML = "<strong>(0.20)</strong> <input type='radio' name='teach_e' value='0.20' onchange='calculateScores()'> Minimal evidence or only 1 example.";
-            
-            document.getElementById('text_teach_f_full').innerHTML = "<strong>(0.40)</strong> At least 1 example demonstrating intentional improvement from feedback.";
-            document.getElementById('radio_teach_f_part').style.display = "none";
-            document.getElementById('text_teach_f_part').innerHTML = "<strong>(0.20)</strong> <input type='radio' name='teach_f' value='0.20' onchange='calculateScores()'> Mentions feedback without showing response.";
+    // Candidate Profile Management (localStorage)
+    function initCandidatesList() {
+        let candidates = JSON.parse(localStorage.getItem("promotion_candidates") || "{}");
+        const select = document.getElementById("candidateSelect");
+        select.innerHTML = "";
 
-            document.getElementById('text_dev_d_full').innerHTML = "At least 1 documented example showing how PD led to student instructional improvement.";
-            document.getElementById('radio_dev_d_part').style.display = "none";
-            document.getElementById('text_dev_d_part').innerHTML = "<strong>(0.20)</strong> <input type='radio' name='dev_d' value='0.20' onchange='calculateScores()'> Minimal/indirect evidence.";
-
-            document.getElementById('text_srv_1_full').innerHTML = "Meaningful service with clear impact/leadership. At least 1 piece of supporting evidence.";
-            document.getElementById('radio_srv_1_part').style.display = "none";
-            document.getElementById('text_srv_1_part').innerHTML = "<strong>(0.40)</strong> <input type='radio' name='srv_1' value='0.40' onchange='calculateScores()'> Limited participation/minimal impact.";
-
-            document.getElementById('text_srv_2_full').innerHTML = "Meaningful service with clear impact/leadership. At least 1 piece of supporting evidence.";
-            document.getElementById('radio_srv_2_part').style.display = "none";
-            document.getElementById('text_srv_2_part').innerHTML = "<strong>(0.40)</strong> <input type='radio' name='srv_2' value='0.40' onchange='calculateScores()'> Limited participation/minimal impact.";
-
-        } else if (ver === 'v4') {
-            printVer.innerText = "Intermediate / Track 2 (3 Examples)";
-            document.getElementById('text_teach_d_full').innerHTML = "<strong>(0.50)</strong> At least 3 well-developed, documented, supportive examples.";
-            document.getElementById('radio_teach_d_part').style.display = "inline";
-            document.getElementById('text_teach_d_part').innerHTML = "<strong>(0.35)</strong> At least 2 well-developed examples.<br><strong>(0.20)</strong> <input type='radio' name='teach_d' value='0.20' onchange='calculateScores()'> Limited or general evidence.";
-            
-            document.getElementById('text_teach_e_full').innerHTML = "<strong>(0.50)</strong> At least 3 supported, documented examples of student learning success.";
-            document.getElementById('radio_teach_e_part').style.display = "inline";
-            document.getElementById('text_teach_e_part').innerHTML = "<strong>(0.35)</strong> Two documented examples.<br><strong>(0.20)</strong> <input type='radio' name='teach_e' value='0.20' onchange='calculateScores()'> Minimal evidence or only 1 example.";
-            
-            document.getElementById('text_teach_f_full').innerHTML = "<strong>(0.40)</strong> At least 3 examples demonstrating intentional improvement from feedback.";
-            document.getElementById('radio_teach_f_part').style.display = "inline";
-            document.getElementById('text_teach_f_part').innerHTML = "<strong>(0.30)</strong> At least 2 examples.<br><strong>(0.20)</strong> <input type='radio' name='teach_f' value='0.20' onchange='calculateScores()'> Mentions feedback without showing response.";
-
-            document.getElementById('text_dev_d_full').innerHTML = "At least 3 documented examples showing how PD led to student instructional improvement.";
-            document.getElementById('radio_dev_d_part').style.display = "inline";
-            document.getElementById('text_dev_d_part').innerHTML = "<strong>(0.35)</strong> At least 2 examples.<br><strong>(0.20)</strong> <input type='radio' name='dev_d' value='0.20' onchange='calculateScores()'> Minimal/indirect evidence.";
-
-            document.getElementById('text_srv_1_full').innerHTML = "Meaningful service with clear impact/leadership. At least 3 pieces of supporting evidence.";
-            document.getElementById('radio_srv_1_part').style.display = "inline";
-            document.getElementById('text_srv_1_part').innerHTML = "<strong>(0.75)</strong> Two documented pieces.<br><strong>(0.40)</strong> <input type='radio' name='srv_1' value='0.40' onchange='calculateScores()'> Limited participation/minimal impact.";
-
-            document.getElementById('text_srv_2_full').innerHTML = "Meaningful service with clear impact/leadership. At least 2 pieces of supporting evidence.";
-            document.getElementById('radio_srv_2_part').style.display = "inline";
-            document.getElementById('text_srv_2_part').innerHTML = "<strong>(0.75)</strong> One documented piece.<br><strong>(0.40)</strong> <input type='radio' name='srv_2' value='0.40' onchange='calculateScores()'> Limited participation/minimal impact.";
-
-        } else if (ver === 'v3') {
-            printVer.innerText = "Advanced / Track 3 (4 Examples)";
-            document.getElementById('text_teach_d_full').innerHTML = "<strong>(0.50)</strong> At least 4 well-developed, documented, supportive examples.";
-            document.getElementById('radio_teach_d_part').style.display = "inline";
-            document.getElementById('text_teach_d_part').innerHTML = "<strong>(0.35)</strong> At least 3 well-developed examples.<br><strong>(0.20)</strong> <input type='radio' name='teach_d' value='0.20' onchange='calculateScores()'> Limited or general evidence.";
-            
-            document.getElementById('text_teach_e_full').innerHTML = "<strong>(0.50)</strong> At least 4 supported, documented examples of student learning success.";
-            document.getElementById('radio_teach_e_part').style.display = "inline";
-            document.getElementById('text_teach_e_part').innerHTML = "<strong>(0.35)</strong> Three documented examples.<br><strong>(0.20)</strong> <input type='radio' name='teach_e' value='0.20' onchange='calculateScores()'> Minimal evidence or only 2 or fewer examples.";
-            
-            document.getElementById('text_teach_f_full').innerHTML = "<strong>(0.40)</strong> At least 4 examples demonstrating intentional improvement from feedback.";
-            document.getElementById('radio_teach_f_part').style.display = "inline";
-            document.getElementById('text_teach_f_part').innerHTML = "<strong>(0.30)</strong> At least 3 examples.<br><strong>(0.20)</strong> <input type='radio' name='teach_f' value='0.20' onchange='calculateScores()'> Mentions feedback without showing response.";
-
-            document.getElementById('text_dev_d_full').innerHTML = "At least 4 documented examples showing how PD led to student instructional improvement.";
-            document.getElementById('radio_dev_d_part').style.display = "inline";
-            document.getElementById('text_dev_d_part').innerHTML = "<strong>(0.35)</strong> At least 3 examples.<br><strong>(0.20)</strong> <input type='radio' name='dev_d' value='0.20' onchange='calculateScores()'> Minimal/indirect evidence.";
-
-            document.getElementById('text_srv_1_full').innerHTML = "Meaningful service with clear impact/leadership. At least 4 pieces of supporting evidence.";
-            document.getElementById('radio_srv_1_part').style.display = "inline";
-            document.getElementById('text_srv_1_part').innerHTML = "<strong>(0.75)</strong> Three documented pieces.<br><strong>(0.40)</strong> <input type='radio' name='srv_1' value='0.40' onchange='calculateScores()'> Limited participation/minimal impact.";
-
-            document.getElementById('text_srv_2_full').innerHTML = "Meaningful service with clear impact/leadership. At least 4 pieces of supporting evidence.";
-            document.getElementById('radio_srv_2_part').style.display = "inline";
-            document.getElementById('text_srv_2_part').innerHTML = "<strong>(0.75)</strong> Three documented pieces.<br><strong>(0.40)</strong> <input type='radio' name='srv_2' value='0.40' onchange='calculateScores()'> Limited participation/minimal impact.";
-        }
-    }
-
-    // Auto-calculate logic
-    function calculateScores() {
-        let totalWeightedPercentage = 0;
-
-        sectionConfigs.forEach(sec => {
-            let sectionSum = 0;
-            sec.fields.forEach(field => {
-                const selected = document.querySelector(`input[name="${field}"]:checked`);
-                if (selected) {
-                    sectionSum += parseFloat(selected.value);
-                }
-            });
-
-            // Prevent floating point anomalies
-            sectionSum = Math.min(sec.max, Math.round(sectionSum * 1000) / 1000);
-            
-            // Calculate weighted contribution: (Score / Max) * Weight * 100
-            const weightedScore = (sectionSum / sec.max) * (sec.weight * 100);
-            totalWeightedPercentage += weightedScore;
-
-            // Update UI elements
-            document.getElementById(`score-${sec.id}`).innerText = sectionSum.toFixed(2);
-            document.getElementById(`sum-score-${sec.id}`).innerText = sectionSum.toFixed(2);
-            document.getElementById(`sum-weight-${sec.id}`).innerText = weightedScore.toFixed(2) + '%';
-        });
-
-        document.getElementById('final-percentage').innerText = totalWeightedPercentage.toFixed(2) + '%';
-        document.getElementById('printDate').innerText = new Date().toLocaleDateString();
-    }
-
-    function updateCandidateName() {
-        const name = document.getElementById('candidateName').value;
-        document.getElementById('printCandidateName').innerText = name || "Not Specified";
-    }
-
-    // LocalStorage Management for Multiple Candidates
-    function getSavedCandidates() {
-        const data = localStorage.getItem('advancement_candidates');
-        return data ? JSON.parse(data) : {};
-    }
-
-    function populateDropdown() {
-        const select = document.getElementById('candidateSelect');
-        const currentVal = select.value;
-        select.innerHTML = '<option value="new">-- Create New Candidate --</option>';
-        
-        const candidates = getSavedCandidates();
-        Object.keys(candidates).forEach(name => {
-            const opt = document.createElement('option');
-            opt.value = name;
-            opt.innerText = name;
-            select.appendChild(opt);
-        });
-
-        if (candidates[currentVal]) {
-            select.value = currentVal;
-        }
-    }
-
-    function saveCandidate() {
-        const name = document.getElementById('candidateName').value.trim();
-        if (!name) {
-            alert('Please enter a Candidate Name before saving.');
+        const keys = Object.keys(candidates);
+        if (keys.length === 0) {
+            createNewCandidate("Default Candidate");
             return;
         }
 
-        const candidateData = {
+        keys.forEach(id => {
+            const opt = document.createElement("option");
+            opt.value = id;
+            opt.textContent = `${candidates[id].name} (${candidates[id].rank})`;
+            select.appendChild(opt);
+        });
+
+        if (!currentCandidateId || !candidates[currentCandidateId]) {
+            currentCandidateId = keys[0];
+        }
+
+        select.value = currentCandidateId;
+        loadSelectedCandidate();
+    }
+
+    function createNewCandidate(defaultName = "") {
+        const name = defaultName || prompt("Enter Candidate Name:", "New Candidate");
+        if (!name) return;
+
+        const id = "cand_" + Date.now();
+        let candidates = JSON.parse(localStorage.getItem("promotion_candidates") || "{}");
+        
+        candidates[id] = {
             name: name,
-            version: document.getElementById('rubricVersion').value,
+            rank: currentRank,
             scores: {},
             comments: {}
         };
 
-        // Save radio values
-        const inputs = document.querySelectorAll('input[type="radio"]:checked');
-        inputs.forEach(input => {
-            candidateData.scores[input.name] = input.value;
-        });
-
-        // Save comments
-        const textareas = document.querySelectorAll('textarea');
-        textareas.forEach(ta => {
-            candidateData.comments[ta.name] = ta.value;
-        });
-
-        const candidates = getSavedCandidates();
-        candidates[name] = candidateData;
-        localStorage.setItem('advancement_candidates', JSON.stringify(candidates));
-
-        populateDropdown();
-        document.getElementById('candidateSelect').value = name;
-
-        // Show status feedback
-        const status = document.getElementById('statusMsg');
-        status.style.display = 'inline-block';
-        setTimeout(() => { status.style.display = 'none'; }, 3000);
+        localStorage.setItem("promotion_candidates", JSON.stringify(candidates));
+        currentCandidateId = id;
+        initCandidatesList();
     }
 
-    function loadCandidate() {
-        const select = document.getElementById('candidateSelect');
-        const name = select.value;
+    function loadSelectedCandidate() {
+        const select = document.getElementById("candidateSelect");
+        currentCandidateId = select.value;
+        
+        let candidates = JSON.parse(localStorage.getItem("promotion_candidates") || "{}");
+        const cand = candidates[currentCandidateId];
+        if (!cand) return;
 
-        // Reset form if New is selected
-        if (name === 'new') {
-            document.getElementById('rubricForm').reset();
-            document.getElementById('candidateName').value = '';
-            document.getElementById('rubricVersion').value = 'v1';
-            changeRubricVersion();
-            updateCandidateName();
-            calculateScores();
-            return;
+        document.getElementById("candidateName").value = cand.name;
+        
+        if (!LOCKED_RANK) {
+            currentRank = cand.rank;
+            document.getElementById("rankSelect").value = currentRank;
         }
-
-        const candidates = getSavedCandidates();
-        const data = candidates[name];
-        if (!data) return;
-
-        // Load Header Info
-        document.getElementById('candidateName').value = data.name;
-        document.getElementById('rubricVersion').value = data.version || 'v1';
-        changeRubricVersion();
-        updateCandidateName();
-
-        // Clear existing selections
-        document.getElementById('rubricForm').reset();
-
-        // Load Radio Scores
-        if (data.scores) {
-            Object.keys(data.scores).forEach(key => {
-                const radio = document.querySelector(`input[name="${key}"][value="${data.scores[key]}"]`);
-                if (radio) radio.checked = true;
-            });
-        }
-
-        // Load Comments
-        if (data.comments) {
-            Object.keys(data.comments).forEach(key => {
-                const ta = document.querySelector(`textarea[name="${key}"]`);
-                if (ta) ta.value = data.comments[key];
-            });
-        }
-
+        
+        evaluationState = cand;
+        renderRubric();
         calculateScores();
     }
 
-    function deleteCandidate() {
-        const name = document.getElementById('candidateName').value.trim();
-        if (!name || document.getElementById('candidateSelect').value === 'new') {
-            alert('No saved candidate profile selected.');
-            return;
-        }
+    function saveCurrentState() {
+        if (!currentCandidateId) return;
+        let candidates = JSON.parse(localStorage.getItem("promotion_candidates") || "{}");
+        
+        candidates[currentCandidateId] = {
+            name: document.getElementById("candidateName").value || "Unnamed Candidate",
+            rank: currentRank,
+            scores: evaluationState.scores || {},
+            comments: evaluationState.comments || {}
+        };
 
-        if (confirm(`Are you sure you want to remove ${name}'s evaluation profile?`)) {
-            const candidates = getSavedCandidates();
-            delete candidates[name];
-            localStorage.setItem('advancement_candidates', JSON.stringify(candidates));
-            
-            document.getElementById('candidateSelect').value = 'new';
-            loadCandidate();
-            populateDropdown();
+        localStorage.setItem("promotion_candidates", JSON.stringify(candidates));
+        
+        // Update text in dropdown without losing selection
+        const select = document.getElementById("candidateSelect");
+        const opt = select.querySelector(`option[value="${currentCandidateId}"]`);
+        if (opt) {
+            opt.textContent = `${candidates[currentCandidateId].name} (${currentRank})`;
         }
     }
 
-    // Initialize application on load
-    window.onload = () => {
-        populateDropdown();
-        changeRubricVersion();
-        updateCandidateName();
+    function deleteCurrentCandidate() {
+        if (!confirm("Are you sure you want to delete this candidate evaluation?")) return;
+        let candidates = JSON.parse(localStorage.getItem("promotion_candidates") || "{}");
+        delete candidates[currentCandidateId];
+        localStorage.setItem("promotion_candidates", JSON.stringify(candidates));
+        currentCandidateId = null;
+        initCandidatesList();
+    }
+
+    function changeRank() {
+        if (LOCKED_RANK) return;
+        currentRank = document.getElementById("rankSelect").value;
+        evaluationState.rank = currentRank;
+        saveCurrentState();
+        renderRubric();
         calculateScores();
-    };
+    }
+
+    // Render Rubric DOM
+    function renderRubric() {
+        document.getElementById("displayRankTitle").textContent = `${currentRank} Evaluation Rubric`;
+        const container = document.getElementById("rubricContainer");
+        container.innerHTML = "";
+
+        RUBRIC_DATA.forEach(section => {
+            const sectionCard = document.createElement("div");
+            sectionCard.className = "section-card";
+
+            let sectionHtml = `
+                <div class="section-header">
+                    <h2>${section.title}</h2>
+                    <span class="section-score-badge" id="badge_${section.id}">Score: 0.00 / ${section.maxPoints.toFixed(2)}</span>
+                </div>
+            `;
+
+            section.criteria.forEach(crit => {
+                const options = crit.dynamicOptions ? crit.dynamicOptions(currentRank) : crit.options;
+                const selectedVal = (evaluationState.scores && evaluationState.scores[crit.id] !== undefined) ? evaluationState.scores[crit.id] : null;
+
+                sectionHtml += `
+                    <div class="criterion-row">
+                        <div class="criterion-title">${crit.title}</div>
+                        <div class="options-grid">
+                `;
+
+                options.forEach(opt => {
+                    const isSelected = selectedVal === opt.points;
+                    sectionHtml += `
+                        <label class="option-card ${isSelected ? 'selected' : ''}" onclick="selectOption('${crit.id}', ${opt.points}, this)">
+                            <input type="radio" name="${crit.id}" value="${opt.points}" ${isSelected ? 'checked' : ''}>
+                            <div class="option-header">
+                                <span>${opt.label}</span>
+                                <span>(${opt.points.toFixed(2)} pts)</span>
+                            </div>
+                            <div class="option-text">${opt.text}</div>
+                        </label>
+                    `;
+                });
+
+                sectionHtml += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            const savedComment = (evaluationState.comments && evaluationState.comments[section.id]) ? evaluationState.comments[section.id] : "";
+            sectionHtml += `
+                <div class="comments-section">
+                    <label for="comment_${section.id}"><strong>Section Comments:</strong></label>
+                    <textarea id="comment_${section.id}" placeholder="Enter observations and feedback for this section..." oninput="updateComment('${section.id}', this.value)">${savedComment}</textarea>
+                </div>
+            `;
+
+            sectionCard.innerHTML = sectionHtml;
+            container.appendChild(sectionCard);
+        });
+    }
+
+    function selectOption(critId, points, cardElement) {
+        if (!evaluationState.scores) evaluationState.scores = {};
+        evaluationState.scores[critId] = points;
+
+        // Update visual selection within the specific group
+        const grid = cardElement.parentElement;
+        grid.querySelectorAll(".option-card").forEach(c => c.classList.remove("selected"));
+        cardElement.classList.add("selected");
+        cardElement.querySelector("input").checked = true;
+
+        saveCurrentState();
+        calculateScores();
+    }
+
+    function updateComment(sectionId, text) {
+        if (!evaluationState.comments) evaluationState.comments = {};
+        evaluationState.comments[sectionId] = text;
+        saveCurrentState();
+    }
+
+    // Calculations
+    function calculateScores() {
+        let totalWeighted = 0;
+        const tbody = document.getElementById("summaryTableBody");
+        tbody.innerHTML = "";
+
+        RUBRIC_DATA.forEach(section => {
+            let sectionScore = 0;
+            section.criteria.forEach(crit => {
+                if (evaluationState.scores && evaluationState.scores[crit.id] !== undefined) {
+                    sectionScore += evaluationState.scores[crit.id];
+                }
+            });
+
+            // Cap at max points just in case
+            sectionScore = Math.min(sectionScore, section.maxPoints);
+
+            // Update badge
+            const badge = document.getElementById(`badge_${section.id}`);
+            if (badge) {
+                badge.textContent = `Score: ${sectionScore.toFixed(2)} / ${section.maxPoints.toFixed(2)}`;
+            }
+
+            // Weighted percentage calculation
+            const sectionPercentage = (sectionScore / section.maxPoints);
+            const weightedContribution = sectionPercentage * section.weight * 100;
+            totalWeighted += weightedContribution;
+
+            // Append row to summary table
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><strong>${section.title.replace(/^[0-9]+\.\s*/, '')}</strong></td>
+                <td>0.00 - ${section.maxPoints.toFixed(2)}</td>
+                <td>${sectionScore.toFixed(2)}</td>
+                <td>${(section.weight * 100).toFixed(1)}%</td>
+                <td>${weightedContribution.toFixed(2)}%</td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        // Total Row
+        const totalTr = document.createElement("tr");
+        totalTr.innerHTML = `
+            <td colspan="3">FINAL WEIGHTED PORTFOLIO SCORE</td>
+            <td>100.0%</td>
+            <td>${totalWeighted.toFixed(2)}%</td>
+        `;
+        tbody.appendChild(totalTr);
+
+        document.getElementById("totalWeightedScore").textContent = `${totalWeighted.toFixed(2)}%`;
+    }
 </script>
 
 </body>
